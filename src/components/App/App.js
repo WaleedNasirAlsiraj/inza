@@ -12,7 +12,7 @@ const App = ({ portfolioImages, projectsName }) => {
   const { slider } = useGlobalStore();
 
   return (
-    <div className="h-[100svh] w-full overflow-hidden flex  flex-row gap-5">
+    <div className="h-[100svh] w-full overflow-hidden flex flex-col lg:flex-row xl:flex-row  lg:gap-5 ">
       <Siderbar swiperRef={swiperRef} projectsName={projectsName} />
       {slider && (
         <SliderWrapper

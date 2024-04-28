@@ -5,9 +5,9 @@ import GridImages from "../GridImages/GridImages";
 
 const PDFPage = ({ images }) => {
   return (
-    <div className="p-10">
-      <div className="flex flex-row gap-10">
-        <div className="max-w-[300px] p-2">
+    <div className="p-5 lg:p-10 ">
+      <div className="flex flex-col lg:flex-row gap-10 max-h-screen overflow-y-scroll ">
+        <div className="max-w-[300px] ">
           <h1 className="text-xl text-balance hover-underline-animation cursor-progress">
             <span className="font-semibold">PDF</span> Maker
           </h1>
@@ -20,16 +20,17 @@ const PDFPage = ({ images }) => {
           </p>
         </div>
         <div>
-          <div>
+          <div className="">
             {images.map((project, index) => (
               <>
-                <h1 className="text-xl">{project.title}</h1>
+                <h1 key={index} className="text-xl">{project.title}</h1>
 
-                <div className="py-5">
+                <div key={index + 1} className="py-5 ">
                   <GridImages pdf={true} portfolioImages={project.images} />
                 </div>
               </>
             ))}
+          
           </div>
         </div>
       </div>

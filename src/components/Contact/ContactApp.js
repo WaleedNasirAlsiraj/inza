@@ -5,7 +5,7 @@ import ContactPage from './ContactPage'
 
 const ContactApp = ({projectsName, contactData}) => {
   return (
-    <div className='h-[100svh] w-full overflow-hidden flex  flex-row gap-5'>
+    <div className="h-[100svh] w-full overflow-hidden flex flex-col lg:flex-row xl:flex-row  lg:gap-5 ">
         <Siderbar projectsName={projectsName} />
         <ContactPage contactData={contactData} />
     </div>

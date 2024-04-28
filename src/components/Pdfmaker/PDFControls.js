@@ -49,13 +49,13 @@ const PDFControls = () => {
       className="fixed flex flex-row items-center bottom-0 w-full h-[200px]"
       style={{ backgroundColor: "rgba(255,255,255,0.8)" }}
     >
-      <div className="flex flex-col justify-around w-fit p-10 h-full">
+      <div className="flex whitespace-nowrap flex-col justify-around w-fit p-5 lg:p-10 h-full">
         <h1 className="font-semibold text-xl">Selection</h1>
         <PDFDownloadLink
           document={<PDFDocument images={imagesArray} />}
           fileName="document.pdf"
           disabled={loadingImages}
-          className="border-2 px-5 py-3"
+          className="border-2 border-[#808080] px-5 py-3"
         >
           {({ loading }) => (loading ? "Loading document..." : "Download PDF")}
         </PDFDownloadLink>

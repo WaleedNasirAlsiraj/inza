@@ -20,7 +20,7 @@ const Slider = ({ images, swiperRef }) => {
         <SwiperSlide className="!w-full !h-full" key={index}>
           <motion.img
             style={{ objectFit: "cover" }}
-            className="h-screen p-10"
+            className="h-[90svh] p-5 md:p-5 lg:h-screen lg:p-20 "
             src={urlFor(image).url()}
             alt={`Slide ${index + 1}`}
           />

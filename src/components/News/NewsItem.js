@@ -7,7 +7,7 @@ const NewsItem = ({ news }) => {
     <div>
       <div className="flex flex-row gap-2 mb-3 flex-wrap">
         {news.images.map((img, index) => (
-          <img className="h-[200px]" src={urlFor(img).url()} />
+          <img className="h-[100px] lg:h-[200px]" src={urlFor(img).url()} />
         ))}
       </div>
       <div className="flex flex-col">

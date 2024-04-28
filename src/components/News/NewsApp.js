@@ -4,7 +4,7 @@ import News from "./News";
 
 const NewsApp = ({ projectsName, newsData }) => {
   return (
-    <div className="h-[100svh] w-full overflow-hidden flex  flex-row gap-5">
+    <div className="h-[100svh] w-full overflow-hidden flex flex-col lg:flex-row xl:flex-row  lg:gap-5 ">
       <Siderbar projectsName={projectsName} />
       <News newsData={newsData} />
     </div>

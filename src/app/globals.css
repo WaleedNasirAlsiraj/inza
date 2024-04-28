@@ -35,3 +35,12 @@
   transform: scaleX(1);
   transform-origin: bottom left;
 }
+
+@font-face {
+  font-family: 'AvenirLTStd-Book';
+  src: url('/FontsFree-Net-AvenirLTStd-Book.ttf') format('truetype');
+}
+
+* {
+  font-family: 'AvenirLTStd-Book', sans-serif;
+}
