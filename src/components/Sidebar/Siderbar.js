@@ -41,7 +41,7 @@ const Siderbar = ({ projectsName, swiperRef }) => {
     <motion.div className=" p-5 md:p-5 lg:p-20 sm:w-screen whitespace-nowrap md:w-screen lg:max-w-[300px]">
       <div className="flex flex-row justify-between  w-full">
         <h1 className="text-2xl hover-underline-animation whitespace-nowrap cursor-progress">
-          <span className="font-semibold">Inza</span> Jeano
+          <span className="font-semibold">Inzajeano</span> Latif
         </h1>
         <button onClick={() => setOpen(!open)} className="block lg:hidden">
           {open ? <X /> : <Menu />}
