@@ -1,0 +1,25 @@
+"use client"
+import React from "react";
+import ArrowLeftImage from "../../../public/assets/left-arrow.png"
+import ArrowRightImage from "../../../public/assets/right-arrow.png";
+
+const CustomNavigation = ({ onClickPrev, onClickNext }) => {
+  return (
+    <div className="absolute  flex flex-row justify-between w-full top-0 z-40 pointer-events-none">
+      <div
+        onClick={onClickPrev}
+        className="w-3/12 h-[100vh] left pointer-events-auto"
+        style={{ cursor: `url(${ArrowLeftImage.src}) 5 5, auto` }}
+      >
+      </div>
+      <div
+        onClick={onClickNext}
+        className="w-3/12 right pointer-events-auto"
+        style={{ cursor: `url(${ArrowRightImage.src}) 5 5, auto` }}
+      >
+      </div>
+    </div>
+  );
+};
+
+export default CustomNavigation;
