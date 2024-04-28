@@ -9,7 +9,7 @@ const GridImages = ({ portfolioImages, pdf }) => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="overflow-y-scroll flex flex-row items-start flex-wrap w-full h-fit gap-2 "
+      className="overflow-y-scroll lg:h-fit  flex flex-row items-start flex-wrap w-full h-[90vh] gap-2 "
     >
       {portfolioImages.map((img, index) => (
         <ImageItem pdf={pdf} key={index} index={index} img={img} />

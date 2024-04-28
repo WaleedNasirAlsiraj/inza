@@ -7,7 +7,7 @@ import useGlobalStore from "../../../Store/Store";
 import { AnimatePresence } from "framer-motion";
 import GridImages from "../GridImages/GridImages";
 
-const App = ({ portfolioImages, projectsName }) => { 
+const App = ({ portfolioImages, projectsName }) => {
   const swiperRef = useRef(null);
 
   const { slider } = useGlobalStore();
@@ -23,7 +23,7 @@ const App = ({ portfolioImages, projectsName }) => {
         />
       )}
       {!slider && (
-        <div className="p-10">
+        <div className="p-5 lg:p-10 ">
           <GridImages portfolioImages={portfolioImages} />
         </div>
       )}
