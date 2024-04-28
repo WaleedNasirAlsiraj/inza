@@ -26,7 +26,7 @@ const  page = async ({params}) => {
 
   return (
     <div>
-      <ProjectPage portfolioImages={projectData.images}  projectsName={projectsName} />
+      <ProjectPage projectData={projectData} portfolioImages={projectData.images}  projectsName={projectsName} />
       {/* <h1>hola</h1> */}
     </div>
   );

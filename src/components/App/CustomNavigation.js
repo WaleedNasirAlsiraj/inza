@@ -9,13 +9,13 @@ const CustomNavigation = ({ onClickPrev, onClickNext }) => {
       <div
         onClick={onClickPrev}
         className="w-3/12 h-[100vh] left pointer-events-auto"
-        style={{ cursor: `url(${ArrowLeftImage.src}) 5 5, auto` }}
+        style={{ cursor: `url(${ArrowLeftImage.src}) 2 2, auto` }}
       >
       </div>
       <div
         onClick={onClickNext}
         className="w-3/12 right pointer-events-auto"
-        style={{ cursor: `url(${ArrowRightImage.src}) 5 5, auto` }}
+        style={{ cursor: `url(${ArrowRightImage.src}) 2 2, auto` }}
       >
       </div>
     </div>

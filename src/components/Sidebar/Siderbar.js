@@ -8,7 +8,7 @@ import { handleNext, handlePrev } from "../../../utils/SliderUtils";
 import { usePathname } from "next/navigation";
 import { LayoutGrid, Menu, Presentation, X } from "lucide-react";
 
-const Siderbar = ({ projectsName, swiperRef }) => {
+const Siderbar = ({ projectsName, swiperRef, project }) => {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [showProjects, setShowProjects] = useState(false);
@@ -32,15 +32,20 @@ const Siderbar = ({ projectsName, swiperRef }) => {
     setOpen(isWideScreen);
   }, [isWideScreen]);
 
-
-
-  const { slider, imageNumber, totalNumber, setImageNumber, setSlider } =
-    useGlobalStore();
+  const {
+    slider,
+    imageNumber,
+    totalNumber,
+    setImageNumber,
+    setSlider,
+    info,
+    setInfo,
+  } = useGlobalStore();
 
   return (
-    <motion.div className=" p-5 md:p-5 lg:p-20 sm:w-screen whitespace-nowrap md:w-screen lg:max-w-[300px]">
+    <motion.div className=" p-2 md:p-2 lg:p-7 sm:w-screen whitespace-nowrap md:w-screen lg:max-w-[200px]">
       <div className="flex flex-row justify-between  w-full">
-        <h1 className="text-2xl hover-underline-animation whitespace-nowrap cursor-progress">
+        <h1 className="text-base hover-underline-animation whitespace-nowrap cursor-progress">
           <span className="font-semibold">Inzajeano</span> Latif
         </h1>
         <button onClick={() => setOpen(!open)} className="block lg:hidden">
@@ -55,8 +60,8 @@ const Siderbar = ({ projectsName, swiperRef }) => {
                 className={`${
                   pathname === "/"
                     ? "text-[#000000] opacity-100"
-                    : "hover:opacity-100 hover:text-[#000000] opacity-70"
-                }  text-lg duration-500  transition-all`}
+                    : "hover:opacity-100 hover:text-[#000000] opacity-60"
+                }   duration-500  transition-all text-sm`}
                 href="/"
               >
                 Portfolio
@@ -65,8 +70,8 @@ const Siderbar = ({ projectsName, swiperRef }) => {
                 className={`${
                   pathname.includes("/project")
                     ? "text-[#000000] opacity-100"
-                    : "hover:opacity-100 hover:text-[#000000] opacity-70"
-                }  text-lg duration-500  cursor-pointer transition-all`}
+                    : "hover:opacity-100 hover:text-[#000000] opacity-60"
+                }   duration-500  cursor-pointer transition-all text-sm`}
                 onClick={() => {
                   setShowProjects(!showProjects);
                 }}
@@ -87,8 +92,8 @@ const Siderbar = ({ projectsName, swiperRef }) => {
                         className={`${
                           pathname === `/project/${project.slug.current}`
                             ? "text-[#000000] opacity-100"
-                            : "hover:opacity-100 hover:text-[#000000] opacity-70"
-                        }  text-lg duration-500  cursor-pointer transition-all`}
+                            : "hover:opacity-100 hover:text-[#000000] opacity-60"
+                        }   duration-500  cursor-pointer transition-all text-sm`}
                         href={`/project/${project.slug.current}`}
                       >
                         <span>/ </span>
@@ -103,8 +108,8 @@ const Siderbar = ({ projectsName, swiperRef }) => {
                   className={`${
                     pathname === `/pdfmaker`
                       ? "text-[#000000] opacity-100"
-                      : "hover:opacity-100 hover:text-[#000000] opacity-70"
-                  }  text-lg duration-500  cursor-pointer transition-all`}
+                      : "hover:opacity-100 hover:text-[#000000] opacity-60"
+                  }   duration-500  cursor-pointer transition-all text-sm`}
                   href="/pdfmaker"
                 >
                   PDF Maker
@@ -113,8 +118,8 @@ const Siderbar = ({ projectsName, swiperRef }) => {
                   className={`${
                     pathname === `/film`
                       ? "text-[#000000] opacity-100"
-                      : "hover:opacity-100 hover:text-[#000000] opacity-70"
-                  }  text-lg duration-500  cursor-pointer transition-all`}
+                      : "hover:opacity-100 hover:text-[#000000] opacity-60"
+                  }   duration-500  cursor-pointer transition-all text-sm`}
                   href="/film"
                 >
                   Films
@@ -123,8 +128,8 @@ const Siderbar = ({ projectsName, swiperRef }) => {
                   className={`${
                     pathname.includes("/news")
                       ? "text-[#000000] opacity-100"
-                      : "hover:opacity-100 hover:text-[#000000] opacity-70"
-                  }  text-lg duration-500  cursor-pointer transition-all`}
+                      : "hover:opacity-100 hover:text-[#000000] opacity-60"
+                  }   duration-500  cursor-pointer transition-all text-sm`}
                   href="/news"
                 >
                   News
@@ -134,8 +139,8 @@ const Siderbar = ({ projectsName, swiperRef }) => {
                   className={`${
                     pathname === "/contact" || pathname === "/biography"
                       ? "text-[#000000] opacity-100"
-                      : "hover:opacity-100 hover:text-[#000000] opacity-70"
-                  }  text-lg duration-500  cursor-pointer transition-all`}
+                      : "hover:opacity-100 hover:text-[#000000] opacity-60"
+                  }   duration-500  cursor-pointer transition-all text-sm`}
                   onClick={() => {
                     setShowInfo(!showInfo);
                   }}
@@ -153,11 +158,11 @@ const Siderbar = ({ projectsName, swiperRef }) => {
                     className="flex flex-col pl-5"
                   >
                     <a
-                     className={`${
-                      pathname === "/contact"
-                        ? "text-[#000000] opacity-100"
-                        : "hover:opacity-100 hover:text-[#000000] opacity-70"
-                    }  text-lg duration-500  cursor-pointer transition-all`}
+                      className={`${
+                        pathname === "/contact"
+                          ? "text-[#000000] opacity-100"
+                          : "hover:opacity-100 hover:text-[#000000] opacity-60"
+                      }   duration-500  cursor-pointer transition-all text-sm`}
                       href="/contact"
                     >
                       <span>/ </span>Contact
@@ -166,8 +171,8 @@ const Siderbar = ({ projectsName, swiperRef }) => {
                       className={`${
                         pathname === "/biography"
                           ? "text-[#000000] opacity-100"
-                          : "hover:opacity-100 hover:text-[#000000] opacity-70"
-                      }  text-lg duration-500  cursor-pointer transition-all`}
+                          : "hover:opacity-100 hover:text-[#000000] opacity-60"
+                      }   duration-500  cursor-pointer transition-all text-sm`}
                       href="/biography"
                     >
                       <span>/ </span>Biography
@@ -176,40 +181,52 @@ const Siderbar = ({ projectsName, swiperRef }) => {
                 )}
               </AnimatePresence>
             </div>
-            <div className=" flex-row justify-between flex ">
-              <p className="hidden sm:hidden lg:inline-block text-xl select-none">
-                <span
+            <div className="flex flex-col w-full">
+              <div className=" flex-row justify-between flex ">
+                <p className="hidden sm:hidden lg:inline-block text-sm select-none">
+                  <span
+                    className="cursor-pointer"
+                    onClick={() =>
+                      slider && swiperRef
+                        ? handlePrev(swiperRef, setImageNumber)
+                        : ""
+                    }
+                  >
+                    {"<"}
+                  </span>
+                  {`${imageNumber} of ${totalNumber}`}
+                  <span
+                    className="cursor-pointer"
+                    onClick={() =>
+                      slider && swiperRef
+                        ? handleNext(swiperRef, setImageNumber)
+                        : ""
+                    }
+                  >
+                    {">"}
+                  </span>
+                </p>
+                <div
                   className="cursor-pointer"
-                  onClick={() =>
-                    slider && swiperRef
-                      ? handlePrev(swiperRef, setImageNumber)
-                      : ""
-                  }
+                  onClick={() => setSlider(!slider)}
                 >
-                  {"<"}
-                </span>
-                {`${imageNumber} of ${totalNumber}`}
-                <span
-                  className="cursor-pointer"
-                  onClick={() =>
-                    slider && swiperRef
-                      ? handleNext(swiperRef, setImageNumber)
-                      : ""
-                  }
-                >
-                  {">"}
-                </span>
-              </p>
-              <div
-                className="cursor-pointer"
-                onClick={() => setSlider(!slider)}
-              >
-                {slider ? (
-                  <LayoutGrid color="#808080" />
-                ) : (
-                  <Presentation color="#808080" />
-                )}
+                  {slider ? (
+                    <LayoutGrid size={15} color="#808080" />
+                  ) : (
+                    <Presentation size={15} color="#808080" />
+                  )}
+                </div>
               </div>
+              {project && (
+                <div
+                  onClick={() => setInfo(!info)}
+                  className={`${
+                    info ? "opacity-100" : "opacity-60"
+                  } text-sm underline transition-all cursor-pointer duration-500 hover:opacity-100 `}
+                >
+                  Project info
+                </div>
+              )}
             </div>
           </motion.div>
         )}
