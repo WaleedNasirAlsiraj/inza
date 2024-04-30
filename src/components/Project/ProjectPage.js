@@ -7,6 +7,7 @@ import useGlobalStore from "../../../Store/Store";
 import { AnimatePresence, motion } from "framer-motion";
 import GridImages from "../GridImages/GridImages";
 import { PortableText } from "next-sanity";
+import Head from "next/head";
 
 const App = ({ portfolioImages, projectsName, projectData, audioProjects }) => {
   const swiperRef = useRef(null);
@@ -18,7 +19,7 @@ const App = ({ portfolioImages, projectsName, projectData, audioProjects }) => {
   return (
     <div className="h-[100svh] w-full overflow-hidden flex flex-col lg:flex-row xl:flex-row  lg:gap-5 ">
       <Siderbar
-      audioProjects={audioProjects}
+        audioProjects={audioProjects}
         project={true}
         swiperRef={swiperRef}
         projectsName={projectsName}
@@ -52,7 +53,8 @@ const App = ({ portfolioImages, projectsName, projectData, audioProjects }) => {
                 <div className="flex flex-col mt-5">
                   {projectData.links &&
                     projectData.links.map((link, index) => (
-                      <a target="_blank"
+                      <a
+                        target="_blank"
                         className="font-extrabold w-fit hover-underline-animation cursor-progress text-[#202020]"
                         href={link.url}
                       >

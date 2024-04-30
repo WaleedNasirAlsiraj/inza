@@ -1,7 +1,7 @@
-
 import ProjectPage from "@/components/Project/ProjectPage";
+import Head from "next/head";
 
-const  page = async ({params}) => {
+const page = async ({ params }) => {
   const projectsNameQurey = `https://30bohj8a.api.sanity.io/v2022-03-07/data/query/production?query=*%5B_type+%3D%3D+%22project%22%5D%7B%0A++title%2C%0A++++slug+%0A%7D`;
 
   let projectsName = await fetch(projectsNameQurey, {
@@ -24,7 +24,7 @@ const  page = async ({params}) => {
 
   projectData = projectData.result;
 
-  console.log(projectData)
+  console.log(projectData);
 
   const audioProjectsQurey = `https://30bohj8a.api.sanity.io/v2022-03-07/data/query/production?query=*%5B_type+%3D%3D+%22audiovisual%22%5D%7B%0A++title%2Cslug%0A%7D`;
 
@@ -37,11 +37,14 @@ const  page = async ({params}) => {
 
   audioProjects = audioProjects.result;
 
-
   return (
     <div>
-      <ProjectPage audioProjects={audioProjects} projectData={projectData} portfolioImages={projectData.images}  projectsName={projectsName} />
-      {/* <h1>hola</h1> */}
+      <ProjectPage
+        audioProjects={audioProjects}
+        projectData={projectData}
+        portfolioImages={projectData.images}
+        projectsName={projectsName}
+      />
     </div>
   );
 };
