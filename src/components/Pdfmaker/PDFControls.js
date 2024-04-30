@@ -1,3 +1,5 @@
+"use client"
+
 import React, { useEffect, useState } from "react";
 import usePDFStore from "../../../Store/PDFStore";
 import { motion } from "framer-motion";
@@ -57,7 +59,7 @@ const PDFControls = () => {
           disabled={loadingImages}
           className="border-2 border-[#808080] px-5 py-3"
         >
-          {({ loading }) => (loading ? "Loading document..." : "Download PDF")}
+          Download PDF
         </PDFDownloadLink>
       </div>
       <div className="flex overflow-x-scroll flex-row gap-5">

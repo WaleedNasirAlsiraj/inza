@@ -2,15 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
-
-*{
+* {
   margin: 0;
   bottom: 0;
   box-sizing: border-box;
   font-weight: 300;
   color: #808080;
 }
-
 
 .hover-underline-animation {
   display: inline-block;
@@ -19,7 +17,7 @@
 }
 
 .hover-underline-animation:after {
-  content: '';
+  content: "";
   position: absolute;
   width: 100%;
   transform: scaleX(0);
@@ -37,10 +35,28 @@
 }
 
 @font-face {
-  font-family: 'AvenirLTStd-Book';
-  src: url('/FontsFree-Net-AvenirLTStd-Book.ttf') format('truetype');
+  font-family: "AvenirLTStd-Book";
+  src: url("/FontsFree-Net-AvenirLTStd-Book.ttf") format("truetype");
 }
 
 * {
-  font-family: 'AvenirLTStd-Book', sans-serif;
+  font-family: "AvenirLTStd-Book", sans-serif;
+}
+
+.page-transition-enter {
+  opacity: 0;
+}
+
+.page-transition-enter-active {
+  opacity: 1;
+  transition: opacity 1000ms;
+}
+
+.page-transition-exit {
+  opacity: 1;
+}
+
+.page-transition-exit-active {
+  opacity: 0;
+  transition: opacity 1000ms;
 }

@@ -8,13 +8,18 @@ import { handleNext, handlePrev } from "../../../utils/SliderUtils";
 import { usePathname } from "next/navigation";
 import { LayoutGrid, Menu, Presentation, X } from "lucide-react";
 
-const Siderbar = ({ projectsName, swiperRef, project }) => {
+const Siderbar = ({ projectsName, swiperRef, project, audioProjects }) => {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [showProjects, setShowProjects] = useState(false);
   const [showInfo, setShowInfo] = useState(false);
+  const [showAudioProjects, setShowAudioProjects] = useState(false);
 
-  const [isWideScreen, setIsWideScreen] = useState(window.innerWidth > 1024);
+  const [isWideScreen, setIsWideScreen] = useState(true);
+
+  useEffect(()=>{
+    setIsWideScreen(window.innerWidth > 1024)
+  },[])
 
   useEffect(() => {
     const handleResize = () => {
@@ -78,6 +83,7 @@ const Siderbar = ({ projectsName, swiperRef, project }) => {
               >
                 Projects
               </p>
+
               <AnimatePresence mode="popLayout">
                 {showProjects && (
                   <motion.div
@@ -89,6 +95,7 @@ const Siderbar = ({ projectsName, swiperRef, project }) => {
                   >
                     {projectsName.map((project, index) => (
                       <Link
+                        key={index}
                         className={`${
                           pathname === `/project/${project.slug.current}`
                             ? "text-[#000000] opacity-100"
@@ -103,7 +110,49 @@ const Siderbar = ({ projectsName, swiperRef, project }) => {
                   </motion.div>
                 )}
               </AnimatePresence>
-              <motion.div layout className="flex-col flex">
+            <motion.div layout>
+            <p
+                className={`${
+                  pathname.includes("/audiovisual")
+                    ? "text-[#000000] opacity-100"
+                    : "hover:opacity-100 hover:text-[#000000] opacity-60"
+                }   duration-500  cursor-pointer transition-all text-sm`}
+                onClick={() => {
+                  setShowAudioProjects(!showAudioProjects);
+                }}
+              >
+                Audio & Visuals
+              </p>
+            </motion.div>
+
+              <AnimatePresence mode="popLayout">
+                {showAudioProjects && (
+                  <motion.div
+                    initial={{ opacity: 0, transformOrigin: "top" }}
+                    animate={{ opacity: 1, transformOrigin: "top" }}
+                    exit={{ opacity: 0, transformOrigin: "top" }}
+                    transition={{ type: "smooth" }}
+                    className="flex  flex-col pl-5"
+                  >
+                    {audioProjects.map((project, index) => (
+                      <Link
+                        key={index}
+                        className={`${
+                          pathname === `/audiovisual/${project.slug.current}`
+                            ? "text-[#000000] opacity-100"
+                            : "hover:opacity-100 hover:text-[#000000] opacity-60"
+                        }   duration-500  cursor-pointer transition-all text-sm`}
+                        href={`/audiovisual/${project.slug.current}`}
+                      >
+                        <span>/ </span>
+                        {project.title}
+                      </Link>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              <motion.div className="flex-col flex" layout>
                 <Link
                   className={`${
                     pathname === `/pdfmaker`
@@ -114,16 +163,7 @@ const Siderbar = ({ projectsName, swiperRef, project }) => {
                 >
                   PDF Maker
                 </Link>
-                <a
-                  className={`${
-                    pathname === `/film`
-                      ? "text-[#000000] opacity-100"
-                      : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                  }   duration-500  cursor-pointer transition-all text-sm`}
-                  href="/film"
-                >
-                  Films
-                </a>
+
                 <a
                   className={`${
                     pathname.includes("/news")
@@ -148,6 +188,7 @@ const Siderbar = ({ projectsName, swiperRef, project }) => {
                   Information
                 </p>
               </motion.div>
+
               <AnimatePresence mode="popLayout">
                 {showInfo && (
                   <motion.div

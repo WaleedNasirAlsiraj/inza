@@ -5,15 +5,20 @@ import Siderbar from "../Sidebar/Siderbar";
 import SliderWrapper from "./SliderWrapper";
 import useGlobalStore from "../../../Store/Store";
 import GridImages from "../GridImages/GridImages";
+import { AnimatePresence } from "framer-motion";
 
-const App = ({ portfolioImages, projectsName }) => {
+const App = ({ portfolioImages, projectsName, audioProjects }) => {
   const swiperRef = useRef(null);
 
   const { slider } = useGlobalStore();
 
   return (
     <div className="h-[100svh] w-full overflow-hidden flex flex-col lg:flex-row xl:flex-row ">
-      <Siderbar swiperRef={swiperRef} projectsName={projectsName} />
+      <Siderbar
+        audioProjects={audioProjects}
+        swiperRef={swiperRef}
+        projectsName={projectsName}
+      />
       {slider && (
         <SliderWrapper
           swiperRef={swiperRef}

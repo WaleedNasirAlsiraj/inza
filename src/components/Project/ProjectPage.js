@@ -8,7 +8,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import GridImages from "../GridImages/GridImages";
 import { PortableText } from "next-sanity";
 
-const App = ({ portfolioImages, projectsName, projectData }) => {
+const App = ({ portfolioImages, projectsName, projectData, audioProjects }) => {
   const swiperRef = useRef(null);
 
   console.log("project: ", projectData);
@@ -18,6 +18,7 @@ const App = ({ portfolioImages, projectsName, projectData }) => {
   return (
     <div className="h-[100svh] w-full overflow-hidden flex flex-col lg:flex-row xl:flex-row  lg:gap-5 ">
       <Siderbar
+      audioProjects={audioProjects}
         project={true}
         swiperRef={swiperRef}
         projectsName={projectsName}
@@ -38,6 +39,7 @@ const App = ({ portfolioImages, projectsName, projectData }) => {
         <AnimatePresence>
           {info && (
             <motion.div
+              onClick={() => setInfo(false)}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -47,6 +49,17 @@ const App = ({ portfolioImages, projectsName, projectData }) => {
             >
               <div className="max-w-[80vw]">
                 <PortableText value={projectData.info} />
+                <div className="flex flex-col mt-5">
+                  {projectData.links &&
+                    projectData.links.map((link, index) => (
+                      <a target="_blank"
+                        className="font-extrabold w-fit hover-underline-animation cursor-progress text-[#202020]"
+                        href={link.url}
+                      >
+                        {link.title}
+                      </a>
+                    ))}
+                </div>
               </div>
             </motion.div>
           )}

@@ -23,9 +23,20 @@ export default async function Home() {
 
   portfolioImages = portfolioImages.result.images;
 
+  const audioProjectsQurey = `https://30bohj8a.api.sanity.io/v2022-03-07/data/query/production?query=*%5B_type+%3D%3D+%22audiovisual%22%5D%7B%0A++title%2Cslug%0A%7D`;
+
+  let audioProjects = await fetch(audioProjectsQurey, {
+    cache: "no-store",
+    credentials: "same-origin",
+  });
+
+  audioProjects = await audioProjects.json();
+
+  audioProjects = audioProjects.result;
+
   return (
     <main>
-      <App portfolioImages={portfolioImages} projectsName={projectsName} />
+      <App audioProjects={audioProjects} portfolioImages={portfolioImages} projectsName={projectsName} />
     </main>
   );
 }
