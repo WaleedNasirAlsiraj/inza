@@ -12,3 +12,4 @@ const useGlobalStore = create((set) => ({
 }));
 
 export default useGlobalStore;
+  

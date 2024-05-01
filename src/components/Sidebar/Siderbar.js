@@ -14,12 +14,22 @@ const Siderbar = ({ projectsName, swiperRef, project, audioProjects }) => {
   const [showProjects, setShowProjects] = useState(false);
   const [showInfo, setShowInfo] = useState(false);
   const [showAudioProjects, setShowAudioProjects] = useState(false);
+  const [show, setShow] = useState(false);
 
   const [isWideScreen, setIsWideScreen] = useState(true);
 
-  useEffect(()=>{
-    setIsWideScreen(window.innerWidth > 1024)
-  },[])
+  useEffect(() => {
+    setIsWideScreen(window.innerWidth > 1024);
+    if (
+      pathname === "/" ||
+      pathname.includes("/project") ||
+      pathname.includes("/audiovisual")
+    ) {
+      setShow(true);
+    } else {
+      setShow(false);
+    }
+  }, []);
 
   useEffect(() => {
     const handleResize = () => {
@@ -50,9 +60,12 @@ const Siderbar = ({ projectsName, swiperRef, project, audioProjects }) => {
   return (
     <motion.div className=" p-2 md:p-2 lg:p-7 sm:w-screen whitespace-nowrap md:w-screen lg:max-w-[200px]">
       <div className="flex flex-row justify-between  w-full">
-        <h1 className="text-base hover-underline-animation whitespace-nowrap cursor-progress">
+        <Link
+          href={"/"}
+          className="text-base hover-underline-animation whitespace-nowrap cursor-progress"
+        >
           <span className="font-semibold">Inzajeano</span> Latif
-        </h1>
+        </Link>
         <button onClick={() => setOpen(!open)} className="block lg:hidden">
           {open ? <X /> : <Menu />}
         </button>
@@ -110,47 +123,6 @@ const Siderbar = ({ projectsName, swiperRef, project, audioProjects }) => {
                   </motion.div>
                 )}
               </AnimatePresence>
-            <motion.div layout>
-            <p
-                className={`${
-                  pathname.includes("/audiovisual")
-                    ? "text-[#000000] opacity-100"
-                    : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                }   duration-500  cursor-pointer transition-all text-sm`}
-                onClick={() => {
-                  setShowAudioProjects(!showAudioProjects);
-                }}
-              >
-                Audio & Visuals
-              </p>
-            </motion.div>
-
-              <AnimatePresence mode="popLayout">
-                {showAudioProjects && (
-                  <motion.div
-                    initial={{ opacity: 0, transformOrigin: "top" }}
-                    animate={{ opacity: 1, transformOrigin: "top" }}
-                    exit={{ opacity: 0, transformOrigin: "top" }}
-                    transition={{ type: "smooth" }}
-                    className="flex  flex-col pl-5"
-                  >
-                    {audioProjects.map((project, index) => (
-                      <Link
-                        key={index}
-                        className={`${
-                          pathname === `/audiovisual/${project.slug.current}`
-                            ? "text-[#000000] opacity-100"
-                            : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                        }   duration-500  cursor-pointer transition-all text-sm`}
-                        href={`/audiovisual/${project.slug.current}`}
-                      >
-                        <span>/ </span>
-                        {project.title}
-                      </Link>
-                    ))}
-                  </motion.div>
-                )}
-              </AnimatePresence>
 
               <motion.div className="flex-col flex" layout>
                 <Link
@@ -166,109 +138,91 @@ const Siderbar = ({ projectsName, swiperRef, project, audioProjects }) => {
 
                 <a
                   className={`${
-                    pathname.includes("/news")
+                    pathname.includes("/journel")
                       ? "text-[#000000] opacity-100"
                       : "hover:opacity-100 hover:text-[#000000] opacity-60"
                   }   duration-500  cursor-pointer transition-all text-sm`}
-                  href="/news"
+                  href="/journel"
                 >
-                  News
+                  Journel
                 </a>
-                <p
-                  layout
+                <a
                   className={`${
-                    pathname === "/contact" || pathname === "/biography"
+                    pathname === "/contact"
                       ? "text-[#000000] opacity-100"
                       : "hover:opacity-100 hover:text-[#000000] opacity-60"
                   }   duration-500  cursor-pointer transition-all text-sm`}
-                  onClick={() => {
-                    setShowInfo(!showInfo);
-                  }}
+                  href="/contact"
                 >
-                  Information
-                </p>
-              </motion.div>
-
-              <AnimatePresence mode="popLayout">
-                {showInfo && (
-                  <motion.div
-                    initial={{ opacity: 0, transformOrigin: "top" }}
-                    animate={{ opacity: 1, transformOrigin: "top" }}
-                    exit={{ opacity: 0, transformOrigin: "top" }}
-                    transition={{ type: "smooth" }}
-                    className="flex flex-col pl-5"
-                  >
-                    <a
-                      className={`${
-                        pathname === "/contact"
-                          ? "text-[#000000] opacity-100"
-                          : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                      }   duration-500  cursor-pointer transition-all text-sm`}
-                      href="/contact"
-                    >
-                      <span>/ </span>Contact
-                    </a>
-                    <a
-                      className={`${
-                        pathname === "/biography"
-                          ? "text-[#000000] opacity-100"
-                          : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                      }   duration-500  cursor-pointer transition-all text-sm`}
-                      href="/biography"
-                    >
-                      <span>/ </span>Biography
-                    </a>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-            <div className="flex flex-col w-full">
-              <div className=" flex-row justify-between flex ">
-                <p className="hidden sm:hidden lg:inline-block text-sm select-none">
-                  <span
-                    className="cursor-pointer"
-                    onClick={() =>
-                      slider && swiperRef
-                        ? handlePrev(swiperRef, setImageNumber)
-                        : ""
-                    }
-                  >
-                    {"<"}
-                  </span>
-                  {`${imageNumber} of ${totalNumber}`}
-                  <span
-                    className="cursor-pointer"
-                    onClick={() =>
-                      slider && swiperRef
-                        ? handleNext(swiperRef, setImageNumber)
-                        : ""
-                    }
-                  >
-                    {">"}
-                  </span>
-                </p>
-                <div
-                  className="cursor-pointer"
-                  onClick={() => setSlider(!slider)}
-                >
-                  {slider ? (
-                    <LayoutGrid size={15} color="#808080" />
-                  ) : (
-                    <Presentation size={15} color="#808080" />
-                  )}
-                </div>
-              </div>
-              {project && (
-                <div
-                  onClick={() => setInfo(!info)}
+                  Contact
+                </a>
+                <a
                   className={`${
-                    info ? "opacity-100" : "opacity-60"
-                  } text-sm underline transition-all cursor-pointer duration-500 hover:opacity-100 `}
+                    pathname === "/biography"
+                      ? "text-[#000000] opacity-100"
+                      : "hover:opacity-100 hover:text-[#000000] opacity-60"
+                  }   duration-500  cursor-pointer transition-all text-sm`}
+                  href="/biography"
                 >
-                  Project info
-                </div>
-              )}
+                  Biography
+                </a>
+              </motion.div>
             </div>
+            {show && (
+              <div className="flex flex-col w-full">
+                <div className=" flex-row justify-between flex ">
+                  <p className="hidden sm:hidden lg:inline-block text-sm select-none">
+                    <span
+                      className={`${
+                        imageNumber !== 1 ? "cursor-pointer" : "hidden"
+                      }`}
+                      onClick={() =>
+                        slider && swiperRef
+                          ? handlePrev(swiperRef, setImageNumber)
+                          : ""
+                      }
+                    >
+                      {"<"}
+                    </span>
+                    {`${imageNumber} of ${totalNumber}`}
+                    <span
+                      className={`${
+                        imageNumber !== totalNumber
+                          ? "cursor-pointer"
+                          : "hidden"
+                      }`}
+                      onClick={() =>
+                        slider && swiperRef
+                          ? handleNext(swiperRef, setImageNumber)
+                          : ""
+                      }
+                    >
+                      {">"}
+                    </span>
+                  </p>
+                  <div
+                    className="cursor-pointer"
+                    onClick={() => setSlider(!slider)}
+                  >
+                    {slider ? (
+                      <LayoutGrid size={15} color="#808080" />
+                    ) : (
+                      <Presentation size={15} color="#808080" />
+                    )}
+                  </div>
+                </div>
+                {project && (
+                  <div
+                    onClick={() => setInfo(!info)}
+                    className={`${
+                      info ? "opacity-100" : "opacity-60"
+                    } text-sm underline transition-all cursor-pointer duration-500 hover:opacity-100 `}
+                  >
+                    Project info
+                  </div>
+                )}
+              </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

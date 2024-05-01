@@ -9,7 +9,6 @@ export default async function RootLayout({ children }) {
 
   seo = seo.result;
 
-  console.log(seo);
 
   return (
     <html lang="en">

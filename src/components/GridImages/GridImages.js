@@ -11,7 +11,7 @@ const GridImages = ({ portfolioImages, pdf }) => {
       className="overflow-y-scroll lg:h-fit  flex flex-row items-start flex-wrap w-full h-fit gap-2 "
     >
       {portfolioImages.map((img, index) => (
-        <ImageItem pdf={pdf} key={index} index={index} img={img} />
+        <ImageItem portfolioImages={portfolioImages} pdf={pdf} key={index} index={index} img={img} />
       ))}
     </motion.div>
   );

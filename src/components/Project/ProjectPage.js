@@ -25,48 +25,46 @@ const App = ({ portfolioImages, projectsName, projectData, audioProjects }) => {
         projectsName={projectsName}
       />
 
-      <div className="relative">
-        {slider && (
-          <SliderWrapper
-            swiperRef={swiperRef}
-            portfolioImages={portfolioImages}
-          />
-        )}
-        {!slider && (
-          <div className="p-5 lg:p-7 ">
-            <GridImages portfolioImages={portfolioImages} />
-          </div>
-        )}
-        <AnimatePresence>
-          {info && (
-            <motion.div
-              onClick={() => setInfo(false)}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.5, ease: "easeInOut" }}
-              style={{ backgroundColor: "rgba(255,255,255,0.95)" }}
-              className="fixed p-5 lg:p-7 z-[999] top-0 w-full h-full "
-            >
-              <div className="max-w-[80vw]">
-                <PortableText value={projectData.info} />
-                <div className="flex flex-col mt-5">
-                  {projectData.links &&
-                    projectData.links.map((link, index) => (
-                      <a
-                        target="_blank"
-                        className="font-extrabold w-fit hover-underline-animation cursor-progress text-[#202020]"
-                        href={link.url}
-                      >
-                        {link.title}
-                      </a>
-                    ))}
-                </div>
+      {slider && (
+        <SliderWrapper
+          swiperRef={swiperRef}
+          portfolioImages={portfolioImages}
+        />
+      )}
+      {!slider && (
+        <div className="p-5 lg:p-7 ">
+          <GridImages portfolioImages={portfolioImages} />
+        </div>
+      )}
+      <AnimatePresence>
+        {info && (
+          <motion.div
+            onClick={() => setInfo(false)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5, ease: "easeInOut" }}
+            style={{ backgroundColor: "rgba(255,255,255,0.95)" }}
+            className="fixed p-5 lg:p-7 z-[999] top-0 w-full h-full "
+          >
+            <div className="max-w-[80vw]">
+              <PortableText value={projectData.info} />
+              <div className="flex flex-col mt-5">
+                {projectData.links &&
+                  projectData.links.map((link, index) => (
+                    <a
+                      target="_blank"
+                      className="font-extrabold w-fit hover-underline-animation cursor-progress text-[#202020]"
+                      href={link.url}
+                    >
+                      {link.title}
+                    </a>
+                  ))}
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 };

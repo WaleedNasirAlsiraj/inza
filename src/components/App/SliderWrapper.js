@@ -5,7 +5,7 @@ import useGlobalStore from "../../../Store/Store";
 import { handleNext, handlePrev } from "../../../utils/SliderUtils";
 import { motion } from "framer-motion";
 
-const SliderWrapper = ({ portfolioImages, swiperRef }) => {
+const SliderWrapper = ({index, portfolioImages,open, swiperRef }) => {
   const { setImageNumber, setTotalNumber } = useGlobalStore();
 
   useEffect(() => {
@@ -24,7 +24,7 @@ const SliderWrapper = ({ portfolioImages, swiperRef }) => {
         onClickPrev={() => handlePrev(swiperRef, setImageNumber)}
         onClickNext={() => handleNext(swiperRef, setImageNumber)}
       />
-      <Slider images={portfolioImages} swiperRef={swiperRef} />
+      <Slider index={index} open={open} images={portfolioImages} swiperRef={swiperRef} />
     </motion.div>
   );
 };
