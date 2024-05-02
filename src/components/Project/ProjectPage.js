@@ -9,7 +9,7 @@ import GridImages from "../GridImages/GridImages";
 import { PortableText } from "next-sanity";
 import Head from "next/head";
 
-const App = ({ portfolioImages, projectsName, projectData, audioProjects }) => {
+const App = ({ portfolioImages, projectData }) => {
   const swiperRef = useRef(null);
 
   console.log("project: ", projectData);
@@ -18,12 +18,7 @@ const App = ({ portfolioImages, projectsName, projectData, audioProjects }) => {
 
   return (
     <div className="h-[100svh] w-full overflow-hidden flex flex-col lg:flex-row xl:flex-row  lg:gap-5 ">
-      <Siderbar
-        audioProjects={audioProjects}
-        project={true}
-        swiperRef={swiperRef}
-        projectsName={projectsName}
-      />
+      <Siderbar swiperRef={swiperRef} />
 
       {slider && (
         <SliderWrapper

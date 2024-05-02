@@ -10,10 +10,10 @@ const CustomNavigation = ({ onClickPrev, onClickNext }) => {
   console.log(imageNumber, totalNumber);
 
   return (
-    <div className="absolute  flex flex-row justify-between w-full top-0 z-40 pointer-events-none">
+    <div className="absolute flex flex-row justify-between  w-full top-0 z-40 pointer-events-none">
       <div
         onClick={onClickPrev}
-        className="w-3/12 h-[100vh] left pointer-events-auto"
+        className="w-3/12 h-[100vh]  left pointer-events-auto"
         style={{
           cursor:
             imageNumber !== 1 ? `url(${ArrowLeftImage.src}) 2 2, auto` : "",
@@ -22,7 +22,7 @@ const CustomNavigation = ({ onClickPrev, onClickNext }) => {
 
       <div
         onClick={onClickNext}
-        className="w-3/12 right pointer-events-auto"
+        className="w-3/12 right  pointer-events-auto"
         style={{
           cursor:
             imageNumber !== totalNumber

@@ -3,10 +3,10 @@ import React from 'react'
 import Siderbar from '../Sidebar/Siderbar'
 import ContactPage from './ContactPage'
 
-const ContactApp = ({projectsName, contactData,audioProjects}) => {
+const ContactApp = ({contactData}) => {
   return (
     <div className="h-[100svh] w-full overflow-hidden flex flex-col lg:flex-row xl:flex-row  lg:gap-5 ">
-        <Siderbar audioProjects={audioProjects} projectsName={projectsName} />
+        <Siderbar/>
         <ContactPage contactData={contactData} />
     </div>
   )

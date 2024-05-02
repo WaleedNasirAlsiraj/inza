@@ -7,6 +7,8 @@ import "swiper/css";
 import "swiper/css/effect-fade";
 import { urlFor } from "../../../utils/UrlBuilder";
 import useGlobalStore from "../../../Store/Store";
+import CustomNavigation from "./CustomNavigation";
+import { handleNext, handlePrev } from "../../../utils/SliderUtils";
 
 const Slider = ({ index, images, open, swiperRef }) => {
   const { setImageNumber, setTotalNumber } = useGlobalStore();
@@ -26,17 +28,25 @@ const Slider = ({ index, images, open, swiperRef }) => {
     >
       {images.map((image, index) => (
         <SwiperSlide
-          className={` !w-full !h-full ${
+          className={`!w-full !h-full ${
             open ? "!flex !justify-center !items-center" : ""
           }`}
           key={index}
         >
-          <motion.img
-            style={{ objectFit: "cover" }}
-            className="h-[80svh] p-2  md:p-2 lg:h-screen lg:p-7 "
-            src={urlFor(image).url()}
-            alt={`Slide ${index + 1}`}
-          />
+          <div className="w-fit relative overflow-hidden">
+            {swiperRef?.current?.swiper?.realIndex === index && (
+              <CustomNavigation
+                onClickPrev={() => handlePrev(swiperRef, setImageNumber)}
+                onClickNext={() => handleNext(swiperRef, setImageNumber)}
+              />
+            )}
+            <motion.img
+              style={{ objectFit: "cover" }}
+              className="h-[80svh] p-2  md:p-2 lg:h-screen lg:p-7 "
+              src={urlFor(image).url()}
+              alt={`Slide ${index + 1}`}
+            />
+          </div>
         </SwiperSlide>
       ))}
     </Swiper>

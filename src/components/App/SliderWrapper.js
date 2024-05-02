@@ -5,7 +5,7 @@ import useGlobalStore from "../../../Store/Store";
 import { handleNext, handlePrev } from "../../../utils/SliderUtils";
 import { motion } from "framer-motion";
 
-const SliderWrapper = ({index, portfolioImages,open, swiperRef }) => {
+const SliderWrapper = ({ index, portfolioImages, open, swiperRef }) => {
   const { setImageNumber, setTotalNumber } = useGlobalStore();
 
   useEffect(() => {
@@ -18,13 +18,14 @@ const SliderWrapper = ({index, portfolioImages,open, swiperRef }) => {
       exit={{ opacity: 0 }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="w-full relative "
+      className="w-full relative"
     >
-      <CustomNavigation
-        onClickPrev={() => handlePrev(swiperRef, setImageNumber)}
-        onClickNext={() => handleNext(swiperRef, setImageNumber)}
+      <Slider
+        index={index}
+        open={open}
+        images={portfolioImages}
+        swiperRef={swiperRef}
       />
-      <Slider index={index} open={open} images={portfolioImages} swiperRef={swiperRef} />
     </motion.div>
   );
 };

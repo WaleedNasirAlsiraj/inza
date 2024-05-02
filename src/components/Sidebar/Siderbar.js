@@ -6,17 +6,35 @@ import useGlobalStore from "../../../Store/Store";
 import Link from "next/link";
 import { handleNext, handlePrev } from "../../../utils/SliderUtils";
 import { usePathname } from "next/navigation";
-import { LayoutGrid, Menu, Presentation, X } from "lucide-react";
+import {
+  LayoutGrid,
+  Menu,
+  Presentation,
+  ReceiptEuroIcon,
+  X,
+} from "lucide-react";
+import { fetchData } from "../../../utils/fetchData";
 
-const Siderbar = ({ projectsName, swiperRef, project, audioProjects }) => {
+const Siderbar = ({ swiperRef }) => {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [showProjects, setShowProjects] = useState(false);
-  const [showInfo, setShowInfo] = useState(false);
-  const [showAudioProjects, setShowAudioProjects] = useState(false);
+  const [showCom, setShowCom] = useState(false);
   const [show, setShow] = useState(false);
+  const [links, setLinks] = useState([]);
 
   const [isWideScreen, setIsWideScreen] = useState(true);
+
+  useEffect(() => {
+    const fetch = async () => {
+      const qurey =
+        "https://30bohj8a.api.sanity.io/v2022-03-07/data/query/production?query=%7B%0A++%22projects%22%3A+*%5B+_type+%3D%3D+%22project%22+%5D+%7B%0A++++title%2C+slug%0A++%7D%2C%0A++%22commissions%22%3A+*%5B+_type+%3D%3D+%22commission%22+%5D+%7B%0A++++title%2Cslug%0A++%7D%0A%7D%0A";
+
+      setLinks(await fetchData(qurey));
+    };
+
+    fetch();
+  }, []);
 
   useEffect(() => {
     setIsWideScreen(window.innerWidth > 1024);
@@ -92,6 +110,7 @@ const Siderbar = ({ projectsName, swiperRef, project, audioProjects }) => {
                 }   duration-500  cursor-pointer transition-all text-sm`}
                 onClick={() => {
                   setShowProjects(!showProjects);
+                  setShowCom(false);
                 }}
               >
                 Projects
@@ -106,14 +125,14 @@ const Siderbar = ({ projectsName, swiperRef, project, audioProjects }) => {
                     transition={{ type: "smooth" }}
                     className="flex  flex-col pl-5"
                   >
-                    {projectsName.map((project, index) => (
+                    {links.projects.map((project, index) => (
                       <Link
                         key={index}
                         className={`${
                           pathname === `/project/${project.slug.current}`
                             ? "text-[#000000] opacity-100"
                             : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                        }   duration-500  cursor-pointer transition-all text-sm`}
+                        }   duration-500 whitespace-pre-wrap  cursor-pointer transition-all text-sm`}
                         href={`/project/${project.slug.current}`}
                       >
                         <span>/ </span>
@@ -124,18 +143,49 @@ const Siderbar = ({ projectsName, swiperRef, project, audioProjects }) => {
                 )}
               </AnimatePresence>
 
-              <motion.div className="flex-col flex" layout>
-                <Link
+              <motion.div layout>
+                <p
                   className={`${
-                    pathname === `/pdfmaker`
+                    pathname.includes("/commission")
                       ? "text-[#000000] opacity-100"
                       : "hover:opacity-100 hover:text-[#000000] opacity-60"
                   }   duration-500  cursor-pointer transition-all text-sm`}
-                  href="/pdfmaker"
+                  onClick={() => {
+                    setShowCom(!showCom);
+                    setShowProjects(false);
+                  }}
                 >
-                  PDF Maker
-                </Link>
+                  Commisions
+                </p>
+              </motion.div>
+              <AnimatePresence mode="popLayout">
+                {showCom && (
+                  <motion.div
+                    initial={{ opacity: 0, transformOrigin: "top" }}
+                    animate={{ opacity: 1, transformOrigin: "top" }}
+                    exit={{ opacity: 0, transformOrigin: "top" }}
+                    transition={{ type: "smooth" }}
+                    className="flex  flex-col pl-5"
+                  >
+                    {links.commissions.map((project, index) => (
+                      <Link
+                        key={index}
+                        className={`${
+                          pathname === `/commission/${project.slug.current}`
+                            ? "text-[#000000] opacity-100"
+                            : "hover:opacity-100 hover:text-[#000000] opacity-60"
+                        }   duration-500 whitespace-pre-wrap  cursor-pointer transition-all text-sm`}
+                        href={`/commission/${project.slug.current}`}
+                      >
+                        <span>/ </span>
+                        {project.title}
+                      </Link>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
+              <motion.div className="flex-col flex" layout>
                 <a
                   className={`${
                     pathname.includes("/journel")
@@ -168,7 +218,9 @@ const Siderbar = ({ projectsName, swiperRef, project, audioProjects }) => {
                 </a>
               </motion.div>
             </div>
-            {show && (
+            {(pathname.includes("/portfolio") ||
+              pathname.includes("/commission") ||
+              pathname.includes("/project")) && (
               <div className="flex flex-col w-full">
                 <div className=" flex-row justify-between flex ">
                   <p className="hidden sm:hidden lg:inline-block text-sm select-none">
@@ -211,7 +263,7 @@ const Siderbar = ({ projectsName, swiperRef, project, audioProjects }) => {
                     )}
                   </div>
                 </div>
-                {project && (
+                {pathname.includes("/project") && (
                   <div
                     onClick={() => setInfo(!info)}
                     className={`${
@@ -219,6 +271,16 @@ const Siderbar = ({ projectsName, swiperRef, project, audioProjects }) => {
                     } text-sm underline transition-all cursor-pointer duration-500 hover:opacity-100 `}
                   >
                     Project info
+                  </div>
+                )}
+                {pathname.includes("/commission") && (
+                  <div
+                    onClick={() => setInfo(!info)}
+                    className={`${
+                      info ? "opacity-100" : "opacity-60"
+                    } text-sm underline transition-all cursor-pointer duration-500 hover:opacity-100 `}
+                  >
+                    Commission info
                   </div>
                 )}
               </div>
