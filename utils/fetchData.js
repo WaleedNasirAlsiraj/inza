@@ -5,7 +5,9 @@ export async function fetchData(queryUrl) {
       credentials: "same-origin",
     });
     if (!response.ok) {
-      throw new Error(`HTTP error! Status: ${response.status} - URL: ${queryUrl}`);
+      throw new Error(
+        `HTTP error! Status: ${response.status} - URL: ${queryUrl}`
+      );
     }
     let data = await response.json();
     return data.result;

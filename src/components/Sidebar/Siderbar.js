@@ -33,7 +33,7 @@ const Siderbar = ({ swiperRef }) => {
       setLinks(await fetchData(qurey));
     };
 
-    fetch();
+    // fetch();
   }, []);
 
   useEffect(() => {
