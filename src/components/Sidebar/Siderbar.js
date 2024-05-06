@@ -155,7 +155,7 @@ const Siderbar = ({ swiperRef }) => {
                     setShowProjects(false);
                   }}
                 >
-                  Commisions
+                  Commissions
                 </p>
               </motion.div>
               <AnimatePresence mode="popLayout">
@@ -194,7 +194,7 @@ const Siderbar = ({ swiperRef }) => {
                   }   duration-500  cursor-pointer transition-all text-sm`}
                   href="/journel"
                 >
-                  Journel
+                  Journal
                 </a>
                 <a
                   className={`${
