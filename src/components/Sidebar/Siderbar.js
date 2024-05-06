@@ -82,8 +82,8 @@ const Siderbar = ({ swiperRef }) => {
           href={"/"}
           className="text-base hover-underline-animation whitespace-nowrap cursor-progress"
         >
-          <span className="font-semibold opacity-80">Inzajeano</span> Latif
-        </Link>
+          <span className="font-semibold opacity-80">Inzajeano</span><span className="opacity-80 " > Latif</span>
+        </Link> 
         <button onClick={() => setOpen(!open)} className="block lg:hidden">
           {open ? <X /> : <Menu />}
         </button>
