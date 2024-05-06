@@ -1,5 +1,4 @@
 "use client";
-
 import React, { useEffect, useRef, useState } from "react";
 import Siderbar from "../Sidebar/Siderbar";
 import SliderWrapper from "../App/SliderWrapper";
@@ -20,19 +19,19 @@ const App = ({ portfolioImages, projectData }) => {
     <div className="h-[100svh] w-full overflow-hidden flex flex-col lg:flex-row xl:flex-row  lg:gap-5 ">
       <Siderbar swiperRef={swiperRef} />
 
-      {slider && (
+      {slider && portfolioImages && portfolioImages.length > 0 &&  (
         <SliderWrapper
           swiperRef={swiperRef}
           portfolioImages={portfolioImages}
         />
       )}
-      {!slider && (
+      {!slider && portfolioImages && portfolioImages.length > 0 && (
         <div className="p-5 lg:p-7 ">
           <GridImages portfolioImages={portfolioImages} />
         </div>
       )}
       <AnimatePresence>
-        {info && (
+        {info && projectData && (
           <motion.div
             onClick={() => setInfo(false)}
             initial={{ opacity: 0 }}
@@ -48,6 +47,7 @@ const App = ({ portfolioImages, projectData }) => {
                 {projectData.links &&
                   projectData.links.map((link, index) => (
                     <a
+                      key={index}
                       target="_blank"
                       className="font-extrabold w-fit hover-underline-animation cursor-progress text-[#202020]"
                       href={link.url}
