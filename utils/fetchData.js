@@ -1,6 +1,8 @@
 export async function fetchData(queryUrl) {
   try {
-    let response = await fetch(queryUrl);
+    let response = await fetch(queryUrl, {
+      cache: "no-cache", // Prevent caching
+    });
     if (!response.ok) {
       throw new Error(
         `HTTP error! Status: ${response.status} - URL: ${queryUrl}`
