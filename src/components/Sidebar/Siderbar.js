@@ -80,7 +80,7 @@ const Siderbar = ({ swiperRef }) => {
       <div className="flex flex-row justify-between  w-full">
         <Link
           href={"/"}
-          className="text-base hover-underline-animation whitespace-nowrap cursor-progress"
+          className="text-sm hover-underline-animation whitespace-nowrap cursor-progress"
         >
           <span className="font-semibold">Inzajeano</span> Latif
         </Link>
@@ -90,14 +90,14 @@ const Siderbar = ({ swiperRef }) => {
       </div>
       <AnimatePresence mode="popLayout">
         {open && (
-          <motion.div className="flex flex-col h-full py-5 md:py-5 lg:py-20 justify-between ">
+          <motion.div className="flex flex-col h-full py-5 md:py-5 lg:py-12 justify-between ">
             <div className="flex flex-col ">
               <Link
                 className={`${
                   pathname === "/"
                     ? "text-[#000000] opacity-100"
                     : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                }   duration-500  transition-all text-sm`}
+                }   duration-500  transition-all text-xs`}
                 href="/"
               >
                 Portfolio
@@ -107,7 +107,7 @@ const Siderbar = ({ swiperRef }) => {
                   pathname.includes("/project")
                     ? "text-[#000000] opacity-100"
                     : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                }   duration-500  cursor-pointer transition-all text-sm`}
+                }   duration-500  cursor-pointer transition-all text-xs`}
                 onClick={() => {
                   setShowProjects(!showProjects);
                   setShowCom(false);
@@ -132,7 +132,7 @@ const Siderbar = ({ swiperRef }) => {
                           pathname === `/project/${project.slug.current}`
                             ? "text-[#000000] opacity-100"
                             : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                        }   duration-500 whitespace-pre-wrap  cursor-pointer transition-all text-sm`}
+                        }   duration-500 whitespace-pre-wrap  cursor-pointer transition-all text-xs`}
                         href={`/project/${project.slug.current}`}
                       >
                         <span>/ </span>
@@ -149,7 +149,7 @@ const Siderbar = ({ swiperRef }) => {
                     pathname.includes("/commission")
                       ? "text-[#000000] opacity-100"
                       : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                  }   duration-500  cursor-pointer transition-all text-sm`}
+                  }   duration-500  cursor-pointer transition-all text-xs`}
                   onClick={() => {
                     setShowCom(!showCom);
                     setShowProjects(false);
@@ -174,7 +174,7 @@ const Siderbar = ({ swiperRef }) => {
                           pathname === `/commission/${project.slug.current}`
                             ? "text-[#000000] opacity-100"
                             : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                        }   duration-500 whitespace-pre-wrap  cursor-pointer transition-all text-sm`}
+                        }   duration-500 whitespace-pre-wrap  cursor-pointer transition-all text-xs`}
                         href={`/commission/${project.slug.current}`}
                       >
                         <span>/ </span>
@@ -191,7 +191,7 @@ const Siderbar = ({ swiperRef }) => {
                     pathname.includes("/journel")
                       ? "text-[#000000] opacity-100"
                       : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                  }   duration-500  cursor-pointer transition-all text-sm`}
+                  }   duration-500  cursor-pointer transition-all text-xs`}
                   href="/journel"
                 >
                   Journal
@@ -201,7 +201,7 @@ const Siderbar = ({ swiperRef }) => {
                     pathname === "/contact"
                       ? "text-[#000000] opacity-100"
                       : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                  }   duration-500  cursor-pointer transition-all text-sm`}
+                  }   duration-500  cursor-pointer transition-all text-xs`}
                   href="/contact"
                 >
                   Contact
@@ -211,7 +211,7 @@ const Siderbar = ({ swiperRef }) => {
                     pathname === "/biography"
                       ? "text-[#000000] opacity-100"
                       : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                  }   duration-500  cursor-pointer transition-all text-sm`}
+                  }   duration-500  cursor-pointer transition-all text-xs`}
                   href="/biography"
                 >
                   Biography
@@ -223,7 +223,7 @@ const Siderbar = ({ swiperRef }) => {
               pathname.includes("/project")) && (
               <div className="flex flex-col w-full">
                 <div className=" flex-row justify-between flex ">
-                  <p className="hidden sm:hidden lg:inline-block text-sm select-none">
+                  <p className="hidden sm:hidden lg:inline-block text-xs select-none">
                     <span
                       className={`${
                         imageNumber !== 1 ? "cursor-pointer" : "hidden"
@@ -268,7 +268,7 @@ const Siderbar = ({ swiperRef }) => {
                     onClick={() => setInfo(!info)}
                     className={`${
                       info ? "opacity-100" : "opacity-60"
-                    } text-sm underline transition-all cursor-pointer duration-500 hover:opacity-100 `}
+                    } text-xs underline transition-all cursor-pointer duration-500 hover:opacity-100 `}
                   >
                     Project info
                   </div>
@@ -278,7 +278,7 @@ const Siderbar = ({ swiperRef }) => {
                     onClick={() => setInfo(!info)}
                     className={`${
                       info ? "opacity-100" : "opacity-60"
-                    } text-sm underline transition-all cursor-pointer duration-500 hover:opacity-100 `}
+                    } text-xs underline transition-all cursor-pointer duration-500 hover:opacity-100 `}
                   >
                     Commission info
                   </div>
