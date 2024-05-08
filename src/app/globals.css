@@ -60,3 +60,10 @@
   opacity: 0;
   transition: opacity 1000ms;
 }
+
+@media (orientation: landscape) and (max-device-width: 1024px) {
+  .sliderImage {
+    height: 90svh !important;
+  }
+}
+

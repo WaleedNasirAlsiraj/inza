@@ -32,9 +32,14 @@ const Slider = ({ index, images, open, swiperRef }) => {
             open ? "!flex !justify-center !items-center" : ""
           }`}
           key={index}
-          
         >
-          <motion.div className="w-fit relative overflow-hidden" transition={{duration: 0.5, type: "smooth", ease: "easeInOut"}} animate={{opacity: index === swiperRef?.current?.swiper?.realIndex ? 1 : 0}}>
+          <motion.div
+            className="w-fit relative overflow-hidden"
+            transition={{ duration: 0.5, type: "smooth", ease: "easeInOut" }}
+            animate={{
+              opacity: index === swiperRef?.current?.swiper?.realIndex ? 1 : 0,
+            }}
+          >
             {swiperRef?.current?.swiper?.realIndex === index && (
               <CustomNavigation
                 onClickPrev={() => handlePrev(swiperRef, setImageNumber)}
@@ -43,8 +48,8 @@ const Slider = ({ index, images, open, swiperRef }) => {
             )}
             <motion.img
               style={{ objectFit: "cover" }}
-              className="h-full w-full p-2  md:p-2 lg:h-screen lg:p-7 "
-              src={urlFor(image).url()} 
+              className="sliderImage lg:h-screen p-2 md:p-2 lg:p-7 "
+              src={urlFor(image).url()}
               alt={`Slide ${index + 1}`}
             />
           </motion.div>
