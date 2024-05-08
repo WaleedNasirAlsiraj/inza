@@ -218,7 +218,7 @@ const Siderbar = ({ swiperRef }) => {
                 </a>
               </motion.div>
             </div>
-            {(pathname.includes("/portfolio") ||
+            {(pathname === "/" ||
               pathname.includes("/commission") ||
               pathname.includes("/project")) && (
               <div className="flex flex-col w-full">
