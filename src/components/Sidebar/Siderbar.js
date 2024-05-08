@@ -80,7 +80,7 @@ const Siderbar = ({ swiperRef }) => {
       <div className="flex flex-row justify-between  w-full">
         <Link
           href={"/"}
-          className="text-base hover-underline-animation whitespace-nowrap cursor-progress"
+          className="text-lg hover-underline-animation whitespace-nowrap cursor-progress"
         >
           <span className="font-semibold opacity-80">Inzajeano</span><span className="opacity-80 " > Latif</span>
         </Link> 
@@ -90,7 +90,7 @@ const Siderbar = ({ swiperRef }) => {
       </div>
       <AnimatePresence mode="popLayout">
         {open && (
-          <motion.div className="flex flex-col h-full py-5 md:py-5 lg:pt-12 lg:pb-6 justify-between ">
+          <motion.div className="flex flex-col h-full py-5 md:py-5 lg:pt-10 lg:pb-6 justify-between ">
             <div className="flex gap-1 flex-col ">
               <Link
                 className={`${
