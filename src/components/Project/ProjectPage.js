@@ -40,7 +40,7 @@ const App = ({ portfolioImages, projectData }) => {
             style={{ backgroundColor: "rgba(255,255,255,0.80)" }}
             className="fixed p-5 lg:p-7 z-[999] top-0 w-full h-full "
           >
-            <div className="max-w-[80vw]">
+            <div className="max-w-[80vw] prose">
               <PortableText value={projectData.info} />
               <div className="flex flex-col mt-5">
                 {projectData.links &&
