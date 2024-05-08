@@ -6,7 +6,7 @@ import { PortableText } from "next-sanity";
 
 const ContactPage = ({ contactData }) => {
   return (
-    <div className="p-5 sm:p-5 w-screen lg:p-0 lg:pt-5 lg:pl-2 flex flex-col overflow-y-scroll">
+    <div className="p-5 sm:p-5 w-screen lg:p-0 lg:pt-3 lg:pl-2 flex flex-col overflow-y-scroll">
       <div className="flex w-full flex-row gap-3 flex-wrap  ">
         {contactData.images &&
           contactData.images.map((img, index) => (

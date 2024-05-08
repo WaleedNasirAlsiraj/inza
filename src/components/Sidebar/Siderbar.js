@@ -76,7 +76,7 @@ const Siderbar = ({ swiperRef }) => {
   } = useGlobalStore();
 
   return (
-    <motion.div className=" p-2 md:p-2 lg:p-7 lg:pt-[1.9rem] sm:w-screen whitespace-nowrap md:w-screen lg:max-w-[200px]">
+    <motion.div className=" p-2 md:p-2 lg:p-7 lg:pt-[1.5rem] sm:w-screen whitespace-nowrap md:w-screen lg:max-w-[200px]">
       <div className="flex flex-row justify-between  w-full">
         <Link
           href={"/"}
@@ -90,7 +90,7 @@ const Siderbar = ({ swiperRef }) => {
       </div>
       <AnimatePresence mode="popLayout">
         {open && (
-          <motion.div className="flex flex-col h-full py-5 md:py-5 lg:py-12 justify-between ">
+          <motion.div className="flex flex-col h-full py-5 md:py-5 lg:pt-12 lg:pb-6 justify-between ">
             <div className="flex gap-1 flex-col ">
               <Link
                 className={`${
