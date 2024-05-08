@@ -34,7 +34,7 @@ const Slider = ({ index, images, open, swiperRef }) => {
           key={index}
         >
           <motion.div
-            className="w-fit relative overflow-hidden"
+            className=" relative overflow-hidden"
             transition={{ duration: 0.5, type: "smooth", ease: "easeInOut" }}
             animate={{
               opacity: index === swiperRef?.current?.swiper?.realIndex ? 1 : 0,
