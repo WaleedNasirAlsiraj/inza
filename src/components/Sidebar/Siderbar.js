@@ -80,10 +80,10 @@ const Siderbar = ({ swiperRef }) => {
       <div className="flex flex-row justify-between  w-full">
         <Link
           href={"/"}
-          className="text-sm hover-underline-animation whitespace-nowrap cursor-progress"
+          className="text-base hover-underline-animation whitespace-nowrap cursor-progress"
         >
-          <span className="font-semibold">Inzajeano</span> Latif
-        </Link>
+          <span className="font-semibold opacity-80">Inzajeano</span><span className="opacity-80 " > Latif</span>
+        </Link> 
         <button onClick={() => setOpen(!open)} className="block lg:hidden">
           {open ? <X /> : <Menu />}
         </button>
@@ -91,7 +91,7 @@ const Siderbar = ({ swiperRef }) => {
       <AnimatePresence mode="popLayout">
         {open && (
           <motion.div className="flex flex-col h-full py-5 md:py-5 lg:py-12 justify-between ">
-            <div className="flex flex-col ">
+            <div className="flex gap-1 flex-col ">
               <Link
                 className={`${
                   pathname === "/"
@@ -123,7 +123,7 @@ const Siderbar = ({ swiperRef }) => {
                     animate={{ opacity: 1, transformOrigin: "top" }}
                     exit={{ opacity: 0, transformOrigin: "top" }}
                     transition={{ type: "smooth" }}
-                    className="flex  flex-col pl-5"
+                    className="flex  gap-1 flex-col pl-5"
                   >
                     {links.projects.map((project, index) => (
                       <Link
@@ -143,7 +143,7 @@ const Siderbar = ({ swiperRef }) => {
                 )}
               </AnimatePresence>
 
-              <motion.div layout>
+              <motion.div className="flex flex-col gap-1" layout>
                 <p
                   className={`${
                     pathname.includes("/commission")
@@ -165,7 +165,7 @@ const Siderbar = ({ swiperRef }) => {
                     animate={{ opacity: 1, transformOrigin: "top" }}
                     exit={{ opacity: 0, transformOrigin: "top" }}
                     transition={{ type: "smooth" }}
-                    className="flex  flex-col pl-5"
+                    className="flex gap-1 flex-col pl-5"
                   >
                     {links.commissions.map((project, index) => (
                       <Link
@@ -185,7 +185,7 @@ const Siderbar = ({ swiperRef }) => {
                 )}
               </AnimatePresence>
 
-              <motion.div className="flex-col flex" layout>
+              <motion.div className="flex-col gap-1 flex" layout>
                 <a
                   className={`${
                     pathname.includes("/journel")
