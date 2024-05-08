@@ -6,8 +6,8 @@ import { PortableText } from "next-sanity";
 
 const ContactPage = ({ contactData }) => {
   return (
-    <div className="p-5 lg:p-10 flex flex-col overflow-y-scroll">
-      <div className="flex flex-row gap-3 flex-wrap  ">
+    <div className="p-5 sm:p-5 w-screen lg:p-0 lg:pt-5 lg:pl-2 flex flex-col overflow-y-scroll">
+      <div className="flex w-full flex-row gap-3 flex-wrap  ">
         {contactData.images &&
           contactData.images.map((img, index) => (
             <img
@@ -17,7 +17,7 @@ const ContactPage = ({ contactData }) => {
             />
           ))}
       </div>
-      <div className="mt-20 prose">
+      <div className="prose min-w-[80vw] prose-p:!text-[#101010]">
         <PortableText value={contactData.content} />
       </div>
     </div>
