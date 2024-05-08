@@ -17,7 +17,7 @@ const ContactPage = ({ contactData }) => {
             />
           ))}
       </div>
-      <div className="prose min-w-[80vw] prose-p:!text-[#101010]">
+      <div className="prose min-w-[80vw] mt-2 prose-p:!text-[#101010]">
         <PortableText value={contactData.content} />
       </div>
     </div>
