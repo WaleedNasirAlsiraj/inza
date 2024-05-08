@@ -11,14 +11,13 @@ import Head from "next/head";
 const App = ({ portfolioImages, projectData }) => {
   const swiperRef = useRef(null);
 
-  console.log("project: ", projectData);
-
   const { slider, info, setInfo } = useGlobalStore();
 
   return (
     <div className="h-[100svh] w-full overflow-hidden flex flex-col lg:flex-row xl:flex-row  lg:gap-5 ">
       <Siderbar swiperRef={swiperRef} />
 
+      <div className="relative">
       {slider && portfolioImages && portfolioImages.length > 0 &&  (
         <SliderWrapper
           swiperRef={swiperRef}
@@ -38,7 +37,7 @@ const App = ({ portfolioImages, projectData }) => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.5, ease: "easeInOut" }}
-            style={{ backgroundColor: "rgba(255,255,255,0.95)" }}
+            style={{ backgroundColor: "rgba(255,255,255,0.80)" }}
             className="fixed p-5 lg:p-7 z-[999] top-0 w-full h-full "
           >
             <div className="max-w-[80vw]">
@@ -60,6 +59,7 @@ const App = ({ portfolioImages, projectData }) => {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </div>
   );
 };

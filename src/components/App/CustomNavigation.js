@@ -7,7 +7,6 @@ import useGlobalStore from "../../../Store/Store";
 const CustomNavigation = ({ onClickPrev, onClickNext }) => {
   const { imageNumber, totalNumber } = useGlobalStore();
 
-  console.log(imageNumber, totalNumber);
 
   return (
     <div className="absolute flex flex-row justify-between  w-full top-0 z-40 pointer-events-none">

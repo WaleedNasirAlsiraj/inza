@@ -34,7 +34,6 @@ const ImageItem = ({ img, index, pdf, portfolioImages }) => {
           handleClick();
         } else if (!open) {
           handleOpen();
-          console.log("index: ", index);
         }
       }}
       className=""
