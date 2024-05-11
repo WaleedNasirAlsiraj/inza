@@ -16,12 +16,15 @@ import {
 import { fetchData } from "../../../utils/fetchData";
 
 const Siderbar = ({ swiperRef }) => {
+  const { showProjects, setShowProjects, setShowComs, showComs, links, setLinks } =
+    useGlobalStore();
+
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [showProjects, setShowProjects] = useState(false);
+  // const [showProjects, setShowProjects] = useState(false);
   const [showCom, setShowCom] = useState(false);
   const [show, setShow] = useState(false);
-  const [links, setLinks] = useState([]);
+  // const [links, setLinks] = useState([]);
 
   const [isWideScreen, setIsWideScreen] = useState(true);
 
@@ -30,7 +33,9 @@ const Siderbar = ({ swiperRef }) => {
       const qurey =
         "https://30bohj8a.api.sanity.io/v2022-03-07/data/query/production?query=%7B%0A++%22projects%22%3A+*%5B+_type+%3D%3D+%22project%22+%5D+%7B%0A++++title%2C+slug%0A++%7D%2C%0A++%22commissions%22%3A+*%5B+_type+%3D%3D+%22commission%22+%5D+%7B%0A++++title%2Cslug%0A++%7D%0A%7D%0A";
 
-      setLinks(await fetchData(qurey));
+      const data = await fetchData(qurey);
+
+      setLinks(data);
     };
 
     fetch();
@@ -82,8 +87,9 @@ const Siderbar = ({ swiperRef }) => {
           href={"/"}
           className="text-lg hover-underline-animation whitespace-nowrap cursor-progress"
         >
-          <span className="font-semibold opacity-80">Inzajeano</span><span className="opacity-80 " > Latif</span>
-        </Link> 
+          <span className="font-semibold opacity-80">Inzajeano</span>
+          <span className="opacity-80 "> Latif</span>
+        </Link>
         <button onClick={() => setOpen(!open)} className="block lg:hidden">
           {open ? <X /> : <Menu />}
         </button>
@@ -110,7 +116,7 @@ const Siderbar = ({ swiperRef }) => {
                 }   duration-500  cursor-pointer transition-all text-xs`}
                 onClick={() => {
                   setShowProjects(!showProjects);
-                  setShowCom(false);
+                  setShowComs(false);
                 }}
               >
                 Projects
@@ -125,20 +131,21 @@ const Siderbar = ({ swiperRef }) => {
                     transition={{ type: "smooth" }}
                     className="flex  gap-1 flex-col pl-5"
                   >
-                    {links.projects.map((project, index) => (
-                      <Link
-                        key={index}
-                        className={`${
-                          pathname === `/project/${project.slug.current}`
-                            ? "text-[#000000] opacity-100"
-                            : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                        }   duration-500 whitespace-pre-wrap  cursor-pointer transition-all text-xs`}
-                        href={`/project/${project.slug.current}`}
-                      >
-                        <span>/ </span>
-                        {project.title}
-                      </Link>
-                    ))}
+                    {links.projects &&
+                      links.projects.map((project, index) => (
+                        <Link
+                          key={index}
+                          className={`${
+                            pathname === `/project/${project.slug.current}`
+                              ? "text-[#000000] opacity-100"
+                              : "hover:opacity-100 hover:text-[#000000] opacity-60"
+                          }   duration-500 whitespace-pre-wrap  cursor-pointer transition-all text-xs`}
+                          href={`/project/${project.slug.current}`}
+                        >
+                          <span>/ </span>
+                          {project.title}
+                        </Link>
+                      ))}
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -151,7 +158,7 @@ const Siderbar = ({ swiperRef }) => {
                       : "hover:opacity-100 hover:text-[#000000] opacity-60"
                   }   duration-500  cursor-pointer transition-all text-xs`}
                   onClick={() => {
-                    setShowCom(!showCom);
+                    setShowComs(!showComs);
                     setShowProjects(false);
                   }}
                 >
@@ -159,7 +166,7 @@ const Siderbar = ({ swiperRef }) => {
                 </p>
               </motion.div>
               <AnimatePresence mode="popLayout">
-                {showCom && (
+                {showComs && (
                   <motion.div
                     initial={{ opacity: 0, transformOrigin: "top" }}
                     animate={{ opacity: 1, transformOrigin: "top" }}
@@ -167,7 +174,7 @@ const Siderbar = ({ swiperRef }) => {
                     transition={{ type: "smooth" }}
                     className="flex gap-1 flex-col pl-5"
                   >
-                    {links.commissions.map((project, index) => (
+                    {links.commissions && links.commissions.map((project, index) => (
                       <Link
                         key={index}
                         className={`${
