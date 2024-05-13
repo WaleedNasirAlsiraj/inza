@@ -16,8 +16,14 @@ import {
 import { fetchData } from "../../../utils/fetchData";
 
 const Siderbar = ({ swiperRef }) => {
-  const { showProjects, setShowProjects, setShowComs, showComs, links, setLinks } =
-    useGlobalStore();
+  const {
+    showProjects,
+    setShowProjects,
+    setShowComs,
+    showComs,
+    links,
+    setLinks,
+  } = useGlobalStore();
 
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -31,7 +37,7 @@ const Siderbar = ({ swiperRef }) => {
   useEffect(() => {
     const fetch = async () => {
       const qurey =
-        "https://30bohj8a.api.sanity.io/v2022-03-07/data/query/production?query=%7B%0A++%22projects%22%3A+*%5B+_type+%3D%3D+%22project%22+%5D+%7B%0A++++title%2C+slug%0A++%7D%2C%0A++%22commissions%22%3A+*%5B+_type+%3D%3D+%22commission%22+%5D+%7B%0A++++title%2Cslug%0A++%7D%0A%7D%0A";
+        "https://30bohj8a.api.sanity.io/v2022-03-07/data/query/production?query=%7B%0A++%22projects%22%3A+*%5B_type+%3D%3D+%22project%22%5D+%7C+order%28orderRank+asc%29+%7B%0A++++title%2C%0A++++slug%0A++%7D%2C%0A++%22commissions%22%3A+*%5B_type+%3D%3D+%22commission%22%5D+%7C+order%28orderRank+asc%29+%7B%0A++++title%2C%0A++++slug%0A++%7D%0A%7D%0A";
 
       const data = await fetchData(qurey);
 
@@ -174,20 +180,21 @@ const Siderbar = ({ swiperRef }) => {
                     transition={{ type: "smooth" }}
                     className="flex gap-1 flex-col pl-5"
                   >
-                    {links.commissions && links.commissions.map((project, index) => (
-                      <Link
-                        key={index}
-                        className={`${
-                          pathname === `/commission/${project.slug.current}`
-                            ? "text-[#000000] opacity-100"
-                            : "hover:opacity-100 hover:text-[#000000] opacity-60"
-                        }   duration-500 whitespace-pre-wrap  cursor-pointer transition-all text-xs`}
-                        href={`/commission/${project.slug.current}`}
-                      >
-                        <span>/ </span>
-                        {project.title}
-                      </Link>
-                    ))}
+                    {links.commissions &&
+                      links.commissions.map((project, index) => (
+                        <Link
+                          key={index}
+                          className={`${
+                            pathname === `/commission/${project.slug.current}`
+                              ? "text-[#000000] opacity-100"
+                              : "hover:opacity-100 hover:text-[#000000] opacity-60"
+                          }   duration-500 whitespace-pre-wrap  cursor-pointer transition-all text-xs`}
+                          href={`/commission/${project.slug.current}`}
+                        >
+                          <span>/ </span>
+                          {project.title}
+                        </Link>
+                      ))}
                   </motion.div>
                 )}
               </AnimatePresence>
