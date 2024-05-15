@@ -49,7 +49,8 @@ const ImageItem = ({ img, index, pdf, portfolioImages }) => {
               onClick={() => setOpen(false)}
               className="cursor-pointer absolute z-50 top-0 right-0"
             />
-            <SliderWrapper
+            <SliderWrapper 
+            grid={true}
               index={index}
               open={true}
               swiperRef={swiperRef}

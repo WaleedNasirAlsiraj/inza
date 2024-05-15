@@ -10,7 +10,7 @@ import useGlobalStore from "../../../Store/Store";
 import CustomNavigation from "./CustomNavigation";
 import { handleNext, handlePrev } from "../../../utils/SliderUtils";
 
-const Slider = ({ index, images, open, swiperRef }) => {
+const Slider = ({ index, images, open, swiperRef, grid }) => {
   const { setImageNumber, setTotalNumber } = useGlobalStore();
   const imageRef = useRef();
 
@@ -43,6 +43,7 @@ const Slider = ({ index, images, open, swiperRef }) => {
           >
             {swiperRef?.current?.swiper?.realIndex === index && (
               <CustomNavigation
+                grid={grid}
                 swiperRef={swiperRef}
                 onClickPrev={() => handlePrev(swiperRef, setImageNumber)}
                 onClickNext={() => handleNext(swiperRef, setImageNumber)}

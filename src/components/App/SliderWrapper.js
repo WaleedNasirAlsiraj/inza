@@ -5,11 +5,11 @@ import useGlobalStore from "../../../Store/Store";
 import { handleNext, handlePrev } from "../../../utils/SliderUtils";
 import { motion } from "framer-motion";
 
-const SliderWrapper = ({ index, portfolioImages, open, swiperRef }) => {
+const SliderWrapper = ({ index, portfolioImages, open, swiperRef, grid }) => {
   const { setImageNumber, setTotalNumber } = useGlobalStore();
 
   useEffect(() => {
-    setImageNumber(swiperRef.current.swiper.realIndex + 1);
+    setImageNumber(swiperRef.current.swiper.realIndex + 1) ;
     setTotalNumber(swiperRef.current.swiper.slides.length);
   }, []);
 
@@ -21,6 +21,7 @@ const SliderWrapper = ({ index, portfolioImages, open, swiperRef }) => {
       className="w-full relative"
     >
       <Slider
+        grid={grid}
         index={index}
         open={open}
         images={portfolioImages}
