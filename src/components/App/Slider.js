@@ -16,6 +16,7 @@ const Slider = ({ index, images, open, swiperRef }) => {
   return (
     <Swiper
       ref={swiperRef}
+      loop={true}
       effect={"fade"}
       initialSlide={index || 0}
       onSlideChange={() => {

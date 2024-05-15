@@ -13,8 +13,7 @@ const CustomNavigation = ({ onClickPrev, onClickNext }) => {
         onClick={onClickPrev}
         className="w-3/12 h-[100vh]  left pointer-events-auto"
         style={{
-          cursor:
-            imageNumber !== 1 ? `url(${ArrowLeftImage.src}) 2 2, auto` : "",
+          cursor: `url(${ArrowLeftImage.src}) 2 2, auto`,
         }}
       ></div>
 
@@ -22,10 +21,7 @@ const CustomNavigation = ({ onClickPrev, onClickNext }) => {
         onClick={onClickNext}
         className="w-full right   pointer-events-auto"
         style={{
-          cursor:
-            imageNumber !== totalNumber
-              ? `url(${ArrowRightImage.src}) 2 2, auto`
-              : "",
+          cursor: `url(${ArrowRightImage.src}) 2 2, auto`,
         }}
       ></div>
     </div>

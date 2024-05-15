@@ -87,7 +87,7 @@ const Siderbar = ({ swiperRef }) => {
   } = useGlobalStore();
 
   return (
-    <motion.div className=" p-2 md:p-2 lg:p-7 lg:pt-[1.5rem] sm:w-screen whitespace-nowrap md:w-screen lg:max-w-[200px]">
+    <motion.div className=" p-2 md:p-2 lg:p-7 lg:pt-[1.9rem] sm:w-screen whitespace-nowrap md:w-screen lg:max-w-[200px]">
       <div className="flex flex-row justify-between  w-full">
         <Link
           href={"/"}

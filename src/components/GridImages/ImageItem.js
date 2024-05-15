@@ -61,7 +61,7 @@ const ImageItem = ({ img, index, pdf, portfolioImages }) => {
         </div>
       )}
       <img
-        className="h-[100px] object-cover"
+        className="h-[200px] object-cover"
         style={{ opacity: images.includes(urlFor(img).url()) ? 0.4 : 1 }}
         src={urlFor(img).url()}
       />
