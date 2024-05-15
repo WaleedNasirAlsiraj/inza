@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import Siderbar from "../Sidebar/Siderbar";
 import SliderWrapper from "./SliderWrapper";
 import useGlobalStore from "../../../Store/Store";
@@ -10,7 +10,11 @@ import { AnimatePresence } from "framer-motion";
 const App = ({ portfolioImages, projectsName, audioProjects }) => {
   const swiperRef = useRef(null);
 
-  const { slider } = useGlobalStore();
+  const { slider, setSlider } = useGlobalStore();
+
+  useEffect(() => {
+    setSlider(true);
+  }, []);
 
   return (
     <div className="h-[100svh] w-full overflow-hidden flex flex-col lg:flex-row xl:flex-row ">

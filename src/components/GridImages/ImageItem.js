@@ -44,8 +44,6 @@ const ImageItem = ({ img, index, pdf, portfolioImages }) => {
           className="absolute flex items-center justify-center top-0 left-0 w-full h-full p-3 lg:p-10"
         >
           <div className="relative w-full h-full flex items-center justify-center">
-            {/* 
-            <img className="h-full" src={urlFor(img).url()} /> */}
             <X
               color="white"
               onClick={() => setOpen(false)}

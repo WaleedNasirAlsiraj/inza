@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { motion } from "framer-motion";
 import { EffectFade, Navigation, Pagination } from "swiper/modules";
@@ -12,11 +12,11 @@ import { handleNext, handlePrev } from "../../../utils/SliderUtils";
 
 const Slider = ({ index, images, open, swiperRef }) => {
   const { setImageNumber, setTotalNumber } = useGlobalStore();
+  const imageRef = useRef();
 
   return (
     <Swiper
       ref={swiperRef}
-      loop={true}
       effect={"fade"}
       initialSlide={index || 0}
       onSlideChange={() => {
@@ -43,11 +43,13 @@ const Slider = ({ index, images, open, swiperRef }) => {
           >
             {swiperRef?.current?.swiper?.realIndex === index && (
               <CustomNavigation
+                swiperRef={swiperRef}
                 onClickPrev={() => handlePrev(swiperRef, setImageNumber)}
                 onClickNext={() => handleNext(swiperRef, setImageNumber)}
               />
             )}
             <motion.img
+              ref={imageRef}
               style={{ objectFit: "cover" }}
               className="sliderImage lg:h-screen p-2 md:p-2 lg:p-7 "
               src={urlFor(image).url()}
