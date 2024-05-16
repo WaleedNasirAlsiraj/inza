@@ -137,7 +137,7 @@ const Siderbar = ({ swiperRef }) => {
                     transition={{ type: "smooth" }}
                     className="flex  gap-1 flex-col pl-5"
                   >
-                    {links.projects &&
+                    {links?.projects &&
                       links.projects.map((project, index) => (
                         <Link
                           key={index}

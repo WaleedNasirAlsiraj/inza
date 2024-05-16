@@ -41,14 +41,14 @@ const Slider = ({ index, images, open, swiperRef, grid }) => {
               opacity: index === swiperRef?.current?.swiper?.realIndex ? 1 : 0,
             }}
           >
-            {/* {swiperRef?.current?.swiper?.realIndex === index && ( */}
+            {swiperRef?.current?.swiper?.realIndex === index && (
               <CustomNavigation
                 grid={grid}
                 swiperRef={swiperRef}
                 onClickPrev={() => handlePrev(swiperRef, setImageNumber)}
                 onClickNext={() => handleNext(swiperRef, setImageNumber)}
               />
-            {/* )} */}
+            )} 
             <motion.img
               ref={imageRef}
               style={{ objectFit: "cover" }}
