@@ -8,6 +8,7 @@ const CustomNavigation = ({
   onClickPrev,
   onClickNext,
   swiperRef,
+  grid
 }) => {
   const [imageWidth, setImageWidth] = useState();
   const [sliderWidth, setSliderWidth] = useState();
@@ -36,7 +37,7 @@ const CustomNavigation = ({
   }, [imageWidth, sliderWidth]);
 
   return (
-    <div className="absolute flex flex-row justify-between w-full top-0 z-40 pointer-events-none">
+    <div className="absolute  flex flex-row justify-between w-full top-0 z-40 pointer-events-none">
       <div
         onClick={onClickPrev}
         className="h-[100vh]  absolute left-0 pointer-events-auto"
@@ -44,16 +45,16 @@ const CustomNavigation = ({
           cursor: `url(${ArrowLeftImage.src}) 2 2, auto`,
           width: `${imageWidth / 2}px`,
         }}
-      ></div> 
+      ></div>
 
       <div
         onClick={onClickNext}
         className="right  absolute right-0 top-0 pointer-events-auto"
         style={{
           cursor: `url(${ArrowRightImage.src}) 2 2, auto`,
-          width:
-               `${sliderWidth - imageWidth / 2}px`
-              
+          width: !grid
+            ? `${sliderWidth - imageWidth / 2}px`
+            : `${imageWidth / 2}px`, 
         }}
       ></div>
     </div>
