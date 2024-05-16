@@ -16,7 +16,7 @@ const Slider = ({ index, images, open, swiperRef, grid }) => {
 
   return (
     <Swiper
-      ref={swiperRef} 
+      ref={swiperRef}
       effect={"fade"}
       initialSlide={index || 0}
       onSlideChange={() => {
@@ -35,7 +35,8 @@ const Slider = ({ index, images, open, swiperRef, grid }) => {
           key={index}
         >
           <motion.div
-            className=" relative overflow-hidden"
+            className="!w-full justify-center items-center relative overflow-hidden"
+            style={{display: grid ? "flex" : ""}}
             transition={{ duration: 0.5, type: "smooth", ease: "easeInOut" }}
             animate={{
               opacity: index === swiperRef?.current?.swiper?.realIndex ? 1 : 0,
@@ -48,7 +49,7 @@ const Slider = ({ index, images, open, swiperRef, grid }) => {
                 onClickPrev={() => handlePrev(swiperRef, setImageNumber)}
                 onClickNext={() => handleNext(swiperRef, setImageNumber)}
               />
-            )} 
+            )}
             <motion.img
               ref={imageRef}
               style={{ objectFit: "cover" }}

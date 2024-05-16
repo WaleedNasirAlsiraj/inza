@@ -43,7 +43,7 @@ const CustomNavigation = ({
         className="h-[100vh]  absolute left-0 pointer-events-auto"
         style={{
           cursor: `url(${ArrowLeftImage.src}) 2 2, auto`,
-          width: `${imageWidth / 2}px`,
+          width: !grid ? `${imageWidth / 2}px` : "50%"
         }}
       ></div>
 
@@ -54,7 +54,7 @@ const CustomNavigation = ({
           cursor: `url(${ArrowRightImage.src}) 2 2, auto`,
           width: !grid
             ? `${sliderWidth - imageWidth / 2}px`
-            : `${imageWidth / 2}px`,
+            : `50%`,
         }}
       ></div>
     </div>
