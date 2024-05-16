@@ -89,13 +89,13 @@ const Siderbar = ({ swiperRef }) => {
   return (
     <motion.div className=" p-2 md:p-2 lg:p-7 lg:pt-[1.9rem] sm:w-screen whitespace-nowrap md:w-screen lg:max-w-[200px]">
       <div className="flex flex-row justify-between  w-full">
-        <Link
+        <a 
           href={"/"}
           className="text-lg hover-underline-animation whitespace-nowrap cursor-progress"
         >
           <span className="font-semibold opacity-80">Inzajeano</span>
           <span className="opacity-80 "> Latif</span>
-        </Link>
+        </a>
         <div onClick={() => setOpen(!open)} className="block lg:hidden">
           {open ? <X /> : <Menu />}
         </div>
