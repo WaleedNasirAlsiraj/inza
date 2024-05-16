@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import GridImages from "../GridImages/GridImages";
 import { PortableText } from "next-sanity";
 import Head from "next/head";
+import { portableTextComponents } from "../../../utils/portableTextConfig";
 
 const App = ({ portfolioImages, projectData }) => {
   const swiperRef = useRef(null);
@@ -45,7 +46,7 @@ const App = ({ portfolioImages, projectData }) => {
               className="fixed p-5 lg:p-7 z-[999] top-0 w-full h-full "
             >
               <div className="max-w-[80vw] mt-16 prose prose-p:!text-[#101010]">
-                <PortableText value={projectData.info} />
+                <PortableText components={portableTextComponents} value={projectData.info} />
                 <div className="flex flex-col mt-5">
                   {projectData.links &&
                     projectData.links.map((link, index) => (

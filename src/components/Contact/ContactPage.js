@@ -3,6 +3,7 @@
 import React from "react";
 import { urlFor } from "../../../utils/UrlBuilder";
 import { PortableText } from "next-sanity";
+import { portableTextComponents } from "../../../utils/portableTextConfig";
 
 const ContactPage = ({ contactData }) => {
   return (
@@ -18,7 +19,7 @@ const ContactPage = ({ contactData }) => {
           ))}
       </div>
       <div className="prose min-w-[80vw] mt-20 prose-p:!text-[#101010]">
-        <PortableText value={contactData.content} />
+        <PortableText components={portableTextComponents} value={contactData.content} />
       </div>
     </div>
   );

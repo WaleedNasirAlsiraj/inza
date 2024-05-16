@@ -3,6 +3,7 @@
 import { PortableText } from "next-sanity";
 import React, { Suspense } from "react";
 import GridImages from "../GridImages/GridImages";
+import { portableTextComponents } from "../../../utils/portableTextConfig";
 
 const NewsItem = ({ news }) => {
   const createMarkup = (htmlString) => {
@@ -12,8 +13,8 @@ const NewsItem = ({ news }) => {
   return (
     <div>
       <h1 className="text-xl w-fit mb-2 !text-[#202020] hover-underline-animation cursor-progress">
-          {news.title}
-        </h1>
+        {news.title}
+      </h1>
       <div className="flex flex-row gap-2 mb-3 flex-wrap">
         {news.images && <GridImages portfolioImages={news.images} />}
         {news.videos &&
@@ -22,8 +23,12 @@ const NewsItem = ({ news }) => {
           ))}
       </div>
       <div className="flex flex-col prose">
-        
-        {news.content && <PortableText value={news.content} />}
+        {news.content && (
+          <PortableText
+            components={portableTextComponents}
+            value={news.content}
+          />
+        )}
         <p className="!text-[#202020] mt-2">{news._createdAt.slice(0, 10)}</p>
       </div>
     </div>
