@@ -27,15 +27,23 @@ const Siderbar = ({ swiperRef }) => {
 
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  // const [showProjects, setShowProjects] = useState(false);
   const [showCom, setShowCom] = useState(false);
   const [show, setShow] = useState(false);
-  // const [links, setLinks] = useState([]);
 
   const [isWideScreen, setIsWideScreen] = useState(true);
 
   useEffect(() => {
     const fetch = async () => {
+
+      
+    if (pathname.includes("/project")) {
+      setShowProjects(true);
+      setShowComs(false);
+    } else if (pathname.includes("/commission")) {
+      setShowComs(true);
+      setShowProjects(false);
+    } 
+
       const qurey =
         "https://30bohj8a.api.sanity.io/v2022-03-07/data/query/production?query=%7B%0A++%22projects%22%3A+*%5B_type+%3D%3D+%22project%22%5D+%7C+order%28orderRank+asc%29+%7B%0A++++title%2C%0A++++slug%0A++%7D%2C%0A++%22commissions%22%3A+*%5B_type+%3D%3D+%22commission%22%5D+%7C+order%28orderRank+asc%29+%7B%0A++++title%2C%0A++++slug%0A++%7D%0A%7D%0A";
 
@@ -48,6 +56,8 @@ const Siderbar = ({ swiperRef }) => {
   }, []);
 
   useEffect(() => {
+
+
     setIsWideScreen(window.innerWidth > 1024);
     if (
       pathname === "/" ||
@@ -104,7 +114,7 @@ const Siderbar = ({ swiperRef }) => {
         {open && (
           <motion.div className="flex flex-col h-full py-5 md:py-5 lg:pt-10 lg:pb-6 justify-between ">
             <div className="flex gap-1 flex-col ">
-              <Link
+              <a
                 className={`${
                   pathname === "/"
                     ? "text-[#000000] opacity-100"
@@ -113,7 +123,7 @@ const Siderbar = ({ swiperRef }) => {
                 href="/"
               >
                 Portfolio
-              </Link>
+              </a>
               <p
                 className={`${
                   pathname.includes("/project")
@@ -139,7 +149,7 @@ const Siderbar = ({ swiperRef }) => {
                   >
                     {links?.projects &&
                       links.projects.map((project, index) => (
-                        <Link
+                        <a
                           key={index}
                           className={`${
                             pathname === `/project/${project.slug.current}`
@@ -150,7 +160,7 @@ const Siderbar = ({ swiperRef }) => {
                         >
                           <span>/ </span>
                           {project.title}
-                        </Link>
+                        </a>
                       ))}
                   </motion.div>
                 )}
@@ -182,7 +192,7 @@ const Siderbar = ({ swiperRef }) => {
                   >
                     {links.commissions &&
                       links.commissions.map((project, index) => (
-                        <Link
+                        <a
                           key={index}
                           className={`${
                             pathname === `/commission/${project.slug.current}`
@@ -193,7 +203,7 @@ const Siderbar = ({ swiperRef }) => {
                         >
                           <span>/ </span>
                           {project.title}
-                        </Link>
+                        </a>
                       ))}
                   </motion.div>
                 )}
