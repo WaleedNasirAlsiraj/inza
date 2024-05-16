@@ -96,9 +96,9 @@ const Siderbar = ({ swiperRef }) => {
           <span className="font-semibold opacity-80">Inzajeano</span>
           <span className="opacity-80 "> Latif</span>
         </Link>
-        <button onClick={() => setOpen(!open)} className="block lg:hidden">
+        <div onClick={() => setOpen(!open)} className="block lg:hidden">
           {open ? <X /> : <Menu />}
-        </button>
+        </div>
       </div>
       <AnimatePresence mode="popLayout">
         {open && (
@@ -239,9 +239,7 @@ const Siderbar = ({ swiperRef }) => {
                 <div className=" flex-row justify-between flex ">
                   <p className="hidden sm:hidden lg:inline-block text-xs select-none">
                     <span
-                      className={`${
-                        imageNumber !== 1 ? "cursor-pointer" : "hidden"
-                      }`}
+                      className={`${"cursor-pointer"}`}
                       onClick={() =>
                         slider && swiperRef
                           ? handlePrev(swiperRef, setImageNumber)
@@ -252,11 +250,7 @@ const Siderbar = ({ swiperRef }) => {
                     </span>
                     {`${imageNumber} of ${totalNumber}`}
                     <span
-                      className={`${
-                        imageNumber !== totalNumber
-                          ? "cursor-pointer"
-                          : "hidden"
-                      }`}
+                      className={`${"cursor-pointer"}`}
                       onClick={() =>
                         slider && swiperRef
                           ? handleNext(swiperRef, setImageNumber)

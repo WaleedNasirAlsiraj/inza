@@ -1,13 +1,28 @@
 export const handlePrev = (swiperRef, setImageNumber) => {
-  swiperRef.current.swiper.slidePrev();
-  setImageNumber(swiperRef.current.swiper.realIndex + 1);
-  swiperRef.current.swiper.params.effect = "fade";
-  swiperRef.current.swiper.update();
+  const swiper = swiperRef.current.swiper;
+
+  if (swiper.realIndex === 0) {
+    swiper.slideTo(swiper.slides.length - 1);
+  } else {
+    swiper.slidePrev();
+  }
+
+  setImageNumber(swiper.realIndex + 1);
+  swiper.params.effect = "fade";
+  swiper.update(); 
 };
 
+
 export const handleNext = (swiperRef, setImageNumber) => {
-  swiperRef.current.swiper.slideNext();
-  setImageNumber(swiperRef.current.swiper.realIndex + 1);
-  swiperRef.current.swiper.params.effect = "fade";
-  swiperRef.current.swiper.update();
+  const swiper = swiperRef.current.swiper;
+
+  if (swiper.realIndex === swiper.slides.length - 1) {
+    swiper.slideTo(0);
+  } else {
+    swiper.slideNext();
+  }
+
+  setImageNumber(swiper.realIndex + 1);
+  swiper.params.effect = "fade";
+  swiper.update();
 };

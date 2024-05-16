@@ -4,43 +4,56 @@ import ArrowLeftImage from "../../../public/assets/left-arrow.png";
 import ArrowRightImage from "../../../public/assets/right-arrow.png";
 import useGlobalStore from "../../../Store/Store";
 
-const CustomNavigation = ({ onClickPrev, onClickNext, swiperRef, grid }) => {
-  const { imageNumber, totalNumber } = useGlobalStore();
-  const [width, setWidth] = useState();
+const CustomNavigation = ({
+  onClickPrev,
+  onClickNext,
+  swiperRef,
+}) => {
+  const [imageWidth, setImageWidth] = useState();
+  const [sliderWidth, setSliderWidth] = useState();
 
   useEffect(() => {
     let index = swiperRef.current.swiper.realIndex;
-    if (swiperRef) {
-      let width =
-        swiperRef?.current?.children[0]?.children[index]?.children[0]
-          ?.children[1]?.width;
-      setWidth(width);
-    }
-  }, []);
+
+    const childElement =
+      swiperRef.current.children[0].children[index]?.children[0];
+
+    if (childElement) {
+      const calculatedImageWidth = childElement.children[1]?.width;
+
+      if (calculatedImageWidth) {
+
+        setImageWidth(calculatedImageWidth);
+        setSliderWidth(swiperRef.current.swiper.width);
+
+      } else {
+      }
+    } else {
+    } 
+  });
+
+  useEffect(() => {
+  }, [imageWidth, sliderWidth]);
 
   return (
-    <div className="absolute flex flex-row justify-between  w-full top-0 z-40 pointer-events-none">
+    <div className="absolute flex flex-row justify-between w-full top-0 z-40 pointer-events-none">
       <div
         onClick={onClickPrev}
-        className={` h-[100vh]  left pointer-events-auto`}
+        className="h-[100vh]  absolute left-0 pointer-events-auto"
         style={{
-          cursor:
-            imageNumber === 1 ? "" : `url(${ArrowLeftImage.src}) 2 2, auto`,
-          width: `${width / 2 }px`,
+          cursor: `url(${ArrowLeftImage.src}) 2 2, auto`,
+          width: `${imageWidth / 2}px`,
         }}
-      ></div>
+      ></div> 
 
       <div
         onClick={onClickNext}
-        className="  right   pointer-events-auto"
+        className="right  absolute right-0 top-0 pointer-events-auto"
         style={{
           cursor: `url(${ArrowRightImage.src}) 2 2, auto`,
           width:
-            imageNumber === totalNumber
-              ? ""
-              : `${
-                  !grid ? swiperRef.current.swiper.width - width / 2 : width / 2
-                }px`,
+               `${sliderWidth - imageWidth / 2}px`
+              
         }}
       ></div>
     </div>
