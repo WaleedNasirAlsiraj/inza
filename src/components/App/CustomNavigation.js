@@ -40,7 +40,7 @@ const CustomNavigation = ({
     <div className="absolute  flex flex-row justify-between w-full top-0 z-40 pointer-events-none">
       <div
         onClick={onClickPrev}
-        className="h-[100vh] bg-red-500/40 absolute left-0 pointer-events-auto"
+        className="h-[100vh]  absolute left-0 pointer-events-auto"
         style={{
           cursor: `url(${ArrowLeftImage.src}) 2 2, auto`,
           width: `${imageWidth / 2}px`,
@@ -49,7 +49,7 @@ const CustomNavigation = ({
 
       <div
         onClick={onClickNext}
-        className="right bg-green-500/40  absolute right-0 top-0 pointer-events-auto"
+        className="right   absolute right-0 top-0 pointer-events-auto"
         style={{
           cursor: `url(${ArrowRightImage.src}) 2 2, auto`,
           width: !grid
