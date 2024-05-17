@@ -17,7 +17,7 @@ const App = ({ portfolioImages, projectsName, audioProjects }) => {
   }, []);
 
   return (
-    <div className="h-[100svh] w-full overflow-hidden flex flex-col lg:flex-row xl:flex-row ">
+    <div className="h-[100svh]  w-full overflow-hidden flex flex-col lg:flex-row xl:flex-row ">
       <Siderbar
         audioProjects={audioProjects}
         swiperRef={swiperRef}
