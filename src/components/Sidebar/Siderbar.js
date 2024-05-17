@@ -99,7 +99,7 @@ const Siderbar = ({ swiperRef }) => {
   return (
     <motion.div className=" p-2 md:p-2 lg:p-7 lg:pt-[1.9rem] sm:w-screen whitespace-nowrap md:w-screen lg:max-w-[200px]">
       <div className="flex flex-row justify-between  w-full">
-        <a 
+        <a
           href={"/"}
           className="text-lg hover-underline-animation whitespace-nowrap cursor-progress"
         >
@@ -109,6 +109,36 @@ const Siderbar = ({ swiperRef }) => {
         <div onClick={() => setOpen(!open)} className="block lg:hidden">
           {open ? <X /> : <Menu />}
         </div>
+      </div>
+      <div
+        className="cursor-pointer flex flex-row mt-3 gap-3 items-center lg:hidden"
+        onClick={() => setSlider(!slider)}
+      >
+        {slider ? (
+          <LayoutGrid size={20} color="#808080" />
+        ) : (
+          <Presentation size={20} color="#808080" />
+        )}
+        {pathname.includes("/project") && (
+          <div
+            onClick={() => setInfo(!info)}
+            className={`${
+              info ? "opacity-100" : "opacity-60"
+            } text-sm underline transition-all cursor-pointer duration-500 hover:opacity-100 `}
+          >
+            Project info
+          </div>
+        )}
+        {pathname.includes("/commission") && (
+          <div
+            onClick={() => setInfo(!info)}
+            className={`${
+              info ? "opacity-100" : "opacity-60"
+            } text-sm underline transition-all cursor-pointer duration-500 hover:opacity-100 `}
+          >
+            Commission info
+          </div>
+        )}
       </div>
       <AnimatePresence mode="popLayout">
         {open && (
@@ -271,7 +301,7 @@ const Siderbar = ({ swiperRef }) => {
                     </span>
                   </p>
                   <div
-                    className="cursor-pointer"
+                    className="cursor-pointer lg:inline-block hidden"
                     onClick={() => setSlider(!slider)}
                   >
                     {slider ? (
@@ -286,7 +316,7 @@ const Siderbar = ({ swiperRef }) => {
                     onClick={() => setInfo(!info)}
                     className={`${
                       info ? "opacity-100" : "opacity-60"
-                    } text-xs underline transition-all cursor-pointer duration-500 hover:opacity-100 `}
+                    } text-xs lg:inline-block hidden underline transition-all cursor-pointer duration-500 hover:opacity-100 `}
                   >
                     Project info
                   </div>
@@ -296,7 +326,7 @@ const Siderbar = ({ swiperRef }) => {
                     onClick={() => setInfo(!info)}
                     className={`${
                       info ? "opacity-100" : "opacity-60"
-                    } text-xs underline transition-all cursor-pointer duration-500 hover:opacity-100 `}
+                    } text-xs lg:inline-block hidden underline transition-all cursor-pointer duration-500 hover:opacity-100 `}
                   >
                     Commission info
                   </div>

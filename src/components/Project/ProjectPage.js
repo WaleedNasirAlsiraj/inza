@@ -15,14 +15,15 @@ const App = ({ portfolioImages, projectData }) => {
   const { slider, info, setInfo, setSlider } = useGlobalStore();
 
   useEffect(() => {
-    setSlider(true);
+    setSlider(true); 
   }, []);
 
   return (
     <div className="h-[100svh] w-full overflow-hidden flex flex-col lg:flex-row xl:flex-row  lg:gap-5 ">
       <Siderbar swiperRef={swiperRef} />
 
-      <div className="relative">
+      <div className="relative w-full">
+        
         {slider && portfolioImages && portfolioImages.length > 0 && (
           <SliderWrapper
             swiperRef={swiperRef}
@@ -30,7 +31,7 @@ const App = ({ portfolioImages, projectData }) => {
           />
         )}
         {!slider && portfolioImages && portfolioImages.length > 0 && (
-          <div className="p-5  lg:p-7 ">
+          <div className="p-5 w-full  lg:p-7 ">
             <GridImages portfolioImages={portfolioImages} />
           </div>
         )}
@@ -43,7 +44,7 @@ const App = ({ portfolioImages, projectData }) => {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.5, ease: "easeInOut" }}
               style={{ backgroundColor: "rgba(255,255,255,0.85)" }}
-              className="fixed p-5 lg:p-7 z-[999] top-0 w-full h-full "
+              className="fixed p-5 lg:p-7 z-[999] top-0 w-full h-screen overflow-y-scroll "
             >
               <div className="max-w-[80vw] mt-16 prose prose-p:!text-[#101010]">
                 <PortableText components={portableTextComponents} value={projectData.info} />
