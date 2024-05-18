@@ -18,7 +18,7 @@ const SliderWrapper = ({ index, portfolioImages, open, swiperRef, grid }) => {
       exit={{ opacity: 0 }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="w-full relative"
+      className="w-full  h-full  relative"
     >
       <Slider
         grid={grid}

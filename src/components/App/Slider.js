@@ -14,7 +14,7 @@ const Slider = ({ index, images, open, swiperRef, grid }) => {
   const { setImageNumber, setTotalNumber } = useGlobalStore();
   const imageRef = useRef();
 
-  return (
+  return ( 
     <Swiper
       ref={swiperRef}
       effect={"fade"}
@@ -23,13 +23,13 @@ const Slider = ({ index, images, open, swiperRef, grid }) => {
         setImageNumber(swiperRef.current.swiper.realIndex + 1);
         setTotalNumber(swiperRef.current.swiper.slides.length);
       }}
-      className=""
+      className="h-full "
       navigation={true}
       modules={[EffectFade, Navigation, Pagination]}
     >
       {images.map((image, index) => (
         <SwiperSlide
-          className={`!w-full !h-full ${
+          className={` !flex !items-center !justify-center !w-full !h-full ${
             open ? "!flex  !justify-center !items-center" : ""
           }`}
           key={index}
